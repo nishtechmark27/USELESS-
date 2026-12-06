@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Heart, Plus, GitCompare, ArrowUpRight } from 'lucide-react'
 import type { Product } from '../../types'
 import { formatINR } from '../../data/products'
-import { useStore } from '../../context/StoreContext'
+import { useStore } from '../../context/useStore'
 
 const LazyCard3D = React.lazy(() =>
   import('../three/Product3DCanvas').then((m) => ({ default: m.Product3DCardCanvas }))

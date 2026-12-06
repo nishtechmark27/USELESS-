@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Minus, Plus, Trash2, ArrowRight, Tag } from 'lucide-react'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { formatINR, products } from '../data/products'
 import { KineticText } from '../components/animations/KineticText'
 import { ProductBadgeEmblem } from '../components/product/ProductBadgeEmblem'

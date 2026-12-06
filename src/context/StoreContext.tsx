@@ -1,17 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { CartItem, DemoAccount, DemoOrder, Product } from '../types'
 import { getProductBySlug } from '../data/products'
-
-interface FlyAnimationItem {
-  id: number
-  image: string
-  productName: string
-  category?: string
-  startX: number
-  startY: number
-  destX: number
-  destY: number
-}
+import { StoreContext, type FlyAnimationItem } from './useStore'
 
 const VALID_PROMOS: Record<string, { rate: number; label: string }> = {
   NOTHING10: { rate: 0.1, label: '10% Existential Waiver' },
@@ -19,52 +9,6 @@ const VALID_PROMOS: Record<string, { rate: number; label: string }> = {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-interface StoreContextValue {
-  cart: CartItem[]
-  wishlist: string[]
-  compareSlugs: string[]
-  recentlyViewed: string[]
-  demoOrders: DemoOrder[]
-  demoAccount: DemoAccount | null
-  vipMember: boolean
-  newsletterSubscribed: boolean
-  flyingItems: FlyAnimationItem[]
-  cartTargetRef: React.MutableRefObject<HTMLElement | null>
-  isCartDrawerOpen: boolean
-  setIsCartDrawerOpen: (open: boolean) => void
-  addToCart: (product: Product, quantity?: number, originRect?: DOMRect | null) => void
-  updateCartQuantity: (slug: string, quantity: number) => void
-  removeFromCart: (slug: string) => void
-  clearCart: () => void
-  cartCount: number
-  cartSubtotal: number
-  promoCode: string | null
-  promoDiscount: number
-  shippingCost: number
-  cartTotal: number
-  applyPromoCode: (code: string) => { ok: boolean; message: string }
-  clearPromoCode: () => void
-  toggleWishlist: (slug: string) => void
-  isWishlisted: (slug: string) => boolean
-  toggleCompare: (slug: string) => void
-  isCompared: (slug: string) => boolean
-  clearCompare: () => void
-  markViewed: (slug: string) => void
-  placeDemoOrder: (payload: {
-    customerName: string
-    customerEmail: string
-    shippingCity: string
-    shippingAddress: string
-  }) => DemoOrder
-  getDemoOrder: (orderId: string) => DemoOrder | undefined
-  signInDemo: (name: string, email: string) => void
-  signOutDemo: () => void
-  joinVipNothingClub: () => void
-  subscribeNewsletter: () => void
-}
-
-const StoreContext = createContext<StoreContextValue | undefined>(undefined)
 
 const STORAGE_KEYS = {
   CART: 'useless_cart_v1',
@@ -408,10 +352,4 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {children}
     </StoreContext.Provider>
   )
-}
-
-export function useStore(): StoreContextValue {
-  const ctx = useContext(StoreContext)
-  if (!ctx) throw new Error('useStore must be used inside StoreProvider')
-  return ctx
 }

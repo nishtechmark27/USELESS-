@@ -177,7 +177,7 @@ const InvisibleWaterMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 const LuxuryAirBoxMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const metalPBR = useMemo(() => getAnisotropicMetalPBR('#686E78'), [])
   const rimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.72, 1.72, 1.72)), [])
-  const outerRimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.94, 1.94, 1.94)), [])
+  const outerRimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.88, 1.88, 1.88)), [])
   const sep = explode * 0.56
 
   const struts: [number, number, number, number, number, number][] = [

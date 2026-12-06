@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { useStore } from '../../context/StoreContext'
+import { useStore } from '../../context/useStore'
 import { ProductBadgeEmblem } from '../product/ProductBadgeEmblem'
 
 export const FlyToCartOverlay: React.FC = () => {

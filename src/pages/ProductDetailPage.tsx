@@ -18,7 +18,7 @@ import {
   X
 } from 'lucide-react'
 import { formatINR, getProductBySlug, getRelatedProducts, products } from '../data/products'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { UselessMeter } from '../components/animations/UselessMeter'
 import { ProductSlideButton, CircularExpandButton } from '../components/buttons/UselessButtons'
 import { ProductCard } from '../components/product/ProductCard'

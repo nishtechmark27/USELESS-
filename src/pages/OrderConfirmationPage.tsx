@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CheckCircle2, ArrowRight, PackageCheck } from 'lucide-react'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { formatINR } from '../data/products'
 import { KineticText } from '../components/animations/KineticText'
 

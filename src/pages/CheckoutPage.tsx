@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ShieldAlert, CreditCard } from 'lucide-react'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { formatINR } from '../data/products'
 import { KineticText } from '../components/animations/KineticText'
 import { IconMorphButton } from '../components/buttons/UselessButtons'

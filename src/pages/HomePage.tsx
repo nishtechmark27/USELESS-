@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Sparkles, Check, Sliders, M
 import { products, formatINR } from '../data/products'
 import { collections } from '../data/collections'
 import { articles } from '../data/articles'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { KineticText } from '../components/animations/KineticText'
 import { MagneticButton } from '../components/animations/MagneticButton'
 import { IconMorphButton, ProductSlideButton, ArrowSlideButton } from '../components/buttons/UselessButtons'

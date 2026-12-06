@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShieldCheck, ArrowRight } from 'lucide-react'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { KineticText } from '../components/animations/KineticText'
 
 export const AuthPage: React.FC = () => {

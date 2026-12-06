@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react'
-import { useStore } from '../../context/StoreContext'
+import { useStore } from '../../context/useStore'
 import { formatINR } from '../../data/products'
 import { ProductBadgeEmblem } from '../product/ProductBadgeEmblem'
 

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { X, Plus, ArrowRight } from 'lucide-react'
-import { useStore } from '../context/StoreContext'
+import { useStore } from '../context/useStore'
 import { formatINR, getProductBySlug, products } from '../data/products'
 import { KineticText } from '../components/animations/KineticText'
 
