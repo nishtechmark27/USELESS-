@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # USELESS™ — The World's Most Useless Company
 
 > **BUY NOTHING. GET EVERYTHING.**  
@@ -37,3 +38,7 @@ npm run preview
 
 ## Vercel Deployment
 Includes `vercel.json` SPA rewrite rules so all 26 React Router routes resolve cleanly on direct page loads.
+=======
+# USELESS-
+USELESS™ USE IT is a creative e-commerce website selling absurd, unnecessary products as luxury innovations. Featuring interactive 3D product models, cinematic animations, unique product pages, and responsive design, it combines modern web technologies with creative UI/UX to deliver an extraordinary shopping experience.
+>>>>>>> 2b3d5612bf88ace8cf59d6b36ea6602cde1fca20
