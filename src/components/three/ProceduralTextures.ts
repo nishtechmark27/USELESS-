@@ -10,6 +10,7 @@ export {
   getBookLinenPBR,
   getAnisotropicMetalPBR,
   getCarbonTwillPBR,
+  getTypographicLabelTexture,
   getEngravedScissorsTexture,
   getPitwallScreenTexture,
   getPressureGaugeTexture,
@@ -236,46 +237,6 @@ export function getBrushedMetalTexture(base = '#888888'): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(canvas)
   tex.wrapS = THREE.RepeatWrapping
   tex.wrapT = THREE.RepeatWrapping
-  tex.colorSpace = THREE.SRGBColorSpace
-  textureCache.set(key, tex)
-  return tex
-}
-
-export function getTypographicLabelTexture(
-  title: string,
-  subtitle: string,
-  darkBg = false
-): THREE.CanvasTexture {
-  const key = `label-${title}-${subtitle}-${darkBg}`
-  const cached = textureCache.get(key)
-  if (cached) return cached
-
-  const canvas = document.createElement('canvas')
-  canvas.width = 512
-  canvas.height = 256
-  const ctx = canvas.getContext('2d')!
-
-  ctx.fillStyle = darkBg ? '#171717' : '#F4F1E8'
-  ctx.fillRect(0, 0, 512, 256)
-
-  ctx.strokeStyle = darkBg ? '#B6F33A' : '#171717'
-  ctx.lineWidth = 4
-  ctx.strokeRect(14, 14, 484, 228)
-
-  ctx.fillStyle = darkBg ? '#F4F1E8' : '#171717'
-  ctx.font = 'bold 44px Georgia, serif'
-  ctx.textAlign = 'center'
-  ctx.fillText('USELESS™', 256, 94)
-
-  ctx.fillStyle = darkBg ? '#B6F33A' : '#171717'
-  ctx.font = '600 22px sans-serif'
-  ctx.fillText(title.toUpperCase(), 256, 146)
-
-  ctx.fillStyle = '#8A8984'
-  ctx.font = '18px sans-serif'
-  ctx.fillText(subtitle.toUpperCase(), 256, 190)
-
-  const tex = new THREE.CanvasTexture(canvas)
   tex.colorSpace = THREE.SRGBColorSpace
   textureCache.set(key, tex)
   return tex
