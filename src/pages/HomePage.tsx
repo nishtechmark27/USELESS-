@@ -340,7 +340,7 @@ export const HomePage: React.FC = () => {
                 to="/shop"
                 className="inline-flex items-center gap-2 border border-[#171717] px-5 py-3 font-ui text-xs tracking-[0.16em] uppercase hover:bg-[#171717] hover:text-[#F4F1E8] transition-colors"
               >
-                <span>View All 12 Objects</span>
+                <span>View All 30 Objects</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             }
@@ -511,6 +511,7 @@ export const HomePage: React.FC = () => {
                     dark
                     autoSpin
                     showHud
+                    viewportGated
                     className="h-full w-full"
                   />
                 </Suspense>
@@ -658,7 +659,7 @@ export const HomePage: React.FC = () => {
               {
                 step: '01 / CONTEMPLATE',
                 title: 'Select Pointlessness',
-                text: 'Browse our 12 fictional objects without creating an account. Inspect Useless Scores, specs, and gallery angles.'
+                text: 'Browse our 30 fictional objects without creating an account. Inspect Useless Scores, specs, and gallery angles.'
               },
               {
                 step: '02 / SIMULATE',
@@ -903,7 +904,7 @@ export const HomePage: React.FC = () => {
               BUY NOTHING.<br />GET EVERYTHING.
             </h2>
             <p className="mt-4 max-w-xl text-base sm:text-lg text-[#171717]/80">
-              Subscribe to our fictional quarterly letter—or go straight to the catalog and inspect twelve pointless masterpieces.
+              Subscribe to our fictional quarterly letter—or go straight to the catalog and inspect thirty pointless masterpieces.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <Link

@@ -130,7 +130,7 @@ export const ShopPage: React.FC = () => {
           <div className="mt-12 border border-[#171717]/15 bg-[#FAF8F2] p-12 text-center">
             <h2 className="font-display text-3xl">Nothing matched your filter.</h2>
             <p className="mt-2 text-sm text-[#55544F]">
-              Ironically, finding nothing here means you succeeded. Reset filters to view all 12 objects.
+              Ironically, finding nothing here means you succeeded. Reset filters to view all 30 objects.
             </p>
             <button
               type="button"

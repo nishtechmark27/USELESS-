@@ -2,16 +2,40 @@ import type { Collection } from '../types'
 
 export const collections: Collection[] = [
   {
+    id: 'motorsport-absurdia',
+    slug: 'motorsport-absurdia',
+    title: 'Motorsport Absurdia',
+    category: 'Motorsport Absurdia',
+    tagline: 'Paddock-grade Formula engineering bolted permanently to stationary living rooms.',
+    description:
+      'Monsoon-spec wet rubber, 100% opaque aero visors, and zero-telemetry carbon pitwall wheels stripped cleanly of the racecar.',
+    curatorNote: 'Volume I — 0.00 km/h Aerodynamics',
+    featuredProductSlug: 'full-wet-tyre',
+    objectCount: 4
+  },
+  {
+    id: 'surreal-couture',
+    slug: 'surreal-couture',
+    title: 'Surreal Couture',
+    category: 'Surreal Couture',
+    tagline: 'Tailored tableware and welded atelier hardware designed to resist usability.',
+    description:
+      'Hand-upholstered shearling crystal goblets, laser-welded mirror-chrome shears, 24k solid bullion ice, and zero-effort chalices.',
+    curatorNote: 'Volume II — Tactile Sabotage',
+    featuredProductSlug: 'furry-wine-glass',
+    objectCount: 4
+  },
+  {
     id: 'architectural-weight',
     slug: 'architectural-weight',
     title: 'Architectural Weight',
     category: 'Architectural Weight',
     tagline: 'Monumental objects of uncompromising stillness.',
     description:
-      'Clay, volcanic basalt, bronze, and mitered walnut brought together to occupy space with absolute architectural authority and zero practical assignment.',
-    curatorNote: 'Volume I — Gravity Without Utility',
+      'Kiln-scorched clay, volcanic basalt, lead-crystal anvils, and mitered walnut brought together to occupy space with zero practical assignment.',
+    curatorNote: 'Volume III — Gravity Without Utility',
     featuredProductSlug: 'premium-brick',
-    objectCount: 8
+    objectCount: 5
   },
   {
     id: 'atmospheric-goods',
@@ -20,9 +44,9 @@ export const collections: Collection[] = [
     category: 'Atmospheric Goods',
     tagline: 'Precision vessels for air, silence, absence, and fair-weather rain.',
     description:
-      'Optical crystal, smoked museum glass, hydrophobic sponge, and filament canopies crafted solely to frame negative space and unbothered light.',
-    curatorNote: 'Volume II — The Architecture of Emptiness',
-    featuredProductSlug: 'luxury-air-box',
+      'Faceted optical crystal flacons, smoked air cubes, apothecary jars, and bare-rib umbrellas crafted to frame unbothered light.',
+    curatorNote: 'Volume IV — The Architecture of Emptiness',
+    featuredProductSlug: 'premium-air',
     objectCount: 7
   },
   {
@@ -30,23 +54,23 @@ export const collections: Collection[] = [
     slug: 'silent-tech',
     title: 'Silent Tech',
     category: 'Silent Tech',
-    tagline: 'Hardware liberated from firmware, notifications, and power.',
+    tagline: 'Hardware liberated from firmware, audio drivers, and power.',
     description:
-      'Industrial switches, solid brass cables, analog cloud slabs, and handless clocks designed for the deeply fatigued digital citizen.',
-    curatorNote: 'Volume III — Post-Connectivity Artifacts',
+      'Basalt tactile switches, pinless braided cables, zero-groove 180g vinyl, and driverless studio headphones for the digitally fatigued.',
+    curatorNote: 'Volume V — Post-Connectivity Artifacts',
     featuredProductSlug: 'unnecessary-button',
-    objectCount: 7
+    objectCount: 5
   },
   {
     id: 'void-stationery',
     slug: 'void-stationery',
     title: 'Void Stationery',
     category: 'Void Stationery',
-    tagline: 'Desk rituals for thoughts intentionally left unfinished.',
+    tagline: 'Desk rituals for thoughts permanently locked away or left unfinished.',
     description:
-      'Unruled cotton notebooks, pocket titanium vaults, inkless pens, and blank compasses honoring the elegance of creative deferral.',
-    curatorNote: 'Volume IV — Unwritten & Portable Nothing',
-    featuredProductSlug: 'unfinished-notebook',
-    objectCount: 8
+      'Unruled cotton notebooks, monoblock Neverbooks, 24k bullion paperclips, and pocket titanium vaults honoring creative deferral.',
+    curatorNote: 'Volume VI — Unwritten & Portable Nothing',
+    featuredProductSlug: 'the-neverbook',
+    objectCount: 5
   }
 ]

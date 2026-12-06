@@ -18,7 +18,7 @@ const TIMELINE = [
   {
     year: '2026',
     title: 'The Permanent Archive',
-    desc: 'Twelve sculptural objects—spanning clay bricks, invisible water, and silent clocks—now live online for public contemplation without logins or barriers.'
+    desc: 'Thirty sculptural objects—spanning clay bricks, invisible water, aero carbon hardware, and silent clocks—now live online for public contemplation without logins or barriers.'
   }
 ]
 
@@ -75,7 +75,7 @@ export const OurStoryPage: React.FC = () => {
                 to="/shop"
                 className="inline-flex items-center gap-2 border border-[#F4F1E8]/30 px-6 py-3.5 font-ui text-xs tracking-[0.16em] uppercase hover:border-[#B6F33A]"
               >
-                <span>Explore 12 Objects</span>
+                <span>Explore 30 Objects</span>
               </Link>
             </div>
           </div>

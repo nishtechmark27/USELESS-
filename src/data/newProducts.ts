@@ -27,11 +27,11 @@ export const newProducts: Product[] = [
     uselessScore: 99,
     pointlessRating: '5.00 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-WET-2026',
-    image: '/images/products/luxury-air-box.jpg',
+    image: '/images/products/full-wet-tyre.svg',
     motionSignature: 'orbital-spin',
     angles: [
-      { id: 'wet-front', label: 'Blue Sidewall Elevation', src: '/images/products/luxury-air-box.jpg', caption: 'Full-wet compound tread & center-lock alloy.' },
-      { id: 'wet-explode', label: 'Exploded Brake Core', src: '/images/products/luxury-air-box.jpg', caption: 'Carbon-ceramic rotor & hub separation.' }
+      { id: 'wet-front', label: 'Blue Sidewall Elevation', src: '/images/products/full-wet-tyre.svg', caption: 'Full-wet compound tread & center-lock alloy.' },
+      { id: 'wet-explode', label: 'Exploded Brake Core', src: '/images/products/full-wet-tyre.svg', caption: 'Carbon-ceramic rotor & hub separation.' }
     ],
     specifications: [
       { label: 'Water Dispersion', value: '85 L/sec (Carpet Only)' },
@@ -81,11 +81,11 @@ export const newProducts: Product[] = [
     uselessScore: 98,
     pointlessRating: '4.97 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-FUR-0441',
-    image: '/images/products/invisible-water.svg',
+    image: '/images/products/furry-wine-glass.svg',
     motionSignature: 'buoyant-float',
     angles: [
-      { id: 'fur-main', label: 'Shearling Goblet', src: '/images/products/invisible-water.svg', caption: 'Crystal bowl wrapped in combed ivory fur.' },
-      { id: 'fur-stem', label: 'Gilded Stem Profile', src: '/images/products/invisible-water.svg', caption: 'Slender stem & 24k plated base.' }
+      { id: 'fur-main', label: 'Shearling Goblet', src: '/images/products/furry-wine-glass.svg', caption: 'Crystal bowl wrapped in combed ivory fur.' },
+      { id: 'fur-stem', label: 'Gilded Stem Profile', src: '/images/products/furry-wine-glass.svg', caption: 'Slender stem & 24k plated base.' }
     ],
     specifications: [
       { label: 'Dishwasher Safe', value: 'Absolutely Not' },
@@ -135,11 +135,11 @@ export const newProducts: Product[] = [
     uselessScore: 97,
     pointlessRating: '4.94 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-SCS-0120',
-    image: '/images/products/decorative-usb-cable.jpg',
+    image: '/images/products/useless-scissors.svg',
     motionSignature: 'pendulum-sway',
     angles: [
-      { id: 'scs-main', label: 'Fused Shear Elevation', src: '/images/products/decorative-usb-cable.jpg', caption: 'Welded blades with asymmetrical gold loops.' },
-      { id: 'scs-pivot', label: 'Locked Pivot Pin', src: '/images/products/decorative-usb-cable.jpg', caption: '0° opening angle tolerance.' }
+      { id: 'scs-main', label: 'Fused Shear Elevation', src: '/images/products/useless-scissors.svg', caption: 'Welded blades with asymmetrical gold loops.' },
+      { id: 'scs-pivot', label: 'Locked Pivot Pin', src: '/images/products/useless-scissors.svg', caption: '0° opening angle tolerance.' }
     ],
     specifications: [
       { label: 'Max Opening Angle', value: '0.00° (Welded Shut)' },
@@ -188,11 +188,11 @@ export const newProducts: Product[] = [
     uselessScore: 98,
     pointlessRating: '4.99 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-PWL-0044',
-    image: '/images/products/unnecessary-button.jpg',
+    image: '/images/products/the-pitwall-wheel.svg',
     motionSignature: 'gyro-sweep',
     angles: [
-      { id: 'pwl-front', label: 'Carbon Telemetry Face', src: '/images/products/unnecessary-button.jpg', caption: 'OLED screen + 10 anodized encoders.' },
-      { id: 'pwl-rear', label: 'Magnetic Paddle Shifters', src: '/images/products/unnecessary-button.jpg', caption: 'Twin forged carbon paddles.' }
+      { id: 'pwl-front', label: 'Carbon Telemetry Face', src: '/images/products/the-pitwall-wheel.svg', caption: 'OLED screen + 10 anodized encoders.' },
+      { id: 'pwl-rear', label: 'Magnetic Paddle Shifters', src: '/images/products/the-pitwall-wheel.svg', caption: 'Twin forged carbon paddles.' }
     ],
     specifications: [
       { label: 'Connected Vehicles', value: '0 Chassis' },
@@ -242,11 +242,11 @@ export const newProducts: Product[] = [
     uselessScore: 97,
     pointlessRating: '4.93 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-HLM-0050',
-    image: '/images/products/the-silent-alarm.jpg',
+    image: '/images/products/zero-lap-helmet.svg',
     motionSignature: 'orbital-spin',
     angles: [
-      { id: 'hlm-main', label: 'Aero Profile', src: '/images/products/the-silent-alarm.jpg', caption: 'Obsidian carbon shell with rear spoiler.' },
-      { id: 'hlm-visor', label: 'Opaque Shield', src: '/images/products/the-silent-alarm.jpg', caption: '0% VLT blackout visor plate.' }
+      { id: 'hlm-main', label: 'Aero Profile', src: '/images/products/zero-lap-helmet.svg', caption: 'Obsidian carbon shell with rear spoiler.' },
+      { id: 'hlm-visor', label: 'Opaque Shield', src: '/images/products/zero-lap-helmet.svg', caption: '0% VLT blackout visor plate.' }
     ],
     specifications: [
       { label: 'Light Transmission', value: '0.00% VLT (Total Blackout)' },
@@ -295,11 +295,11 @@ export const newProducts: Product[] = [
     uselessScore: 95,
     pointlessRating: '4.91 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-TRP-0200',
-    image: '/images/products/premium-paperweight.jpg',
+    image: '/images/products/participation-trophy-2.svg',
     motionSignature: 'monolith-drop',
     angles: [
-      { id: 'trp-front', label: 'Pedestal Elevation', src: '/images/products/premium-paperweight.jpg', caption: 'Titanium ring on stepped basalt plinth.' },
-      { id: 'trp-plaque', label: '0th Place Plaque', src: '/images/products/premium-paperweight.jpg', caption: 'Engraved solid brass plaque.' }
+      { id: 'trp-front', label: 'Pedestal Elevation', src: '/images/products/participation-trophy-2.svg', caption: 'Titanium ring on stepped basalt plinth.' },
+      { id: 'trp-plaque', label: '0th Place Plaque', src: '/images/products/participation-trophy-2.svg', caption: 'Engraved solid brass plaque.' }
     ],
     specifications: [
       { label: 'Placement Awarded', value: '0th Place (Unranked)' },
@@ -348,11 +348,11 @@ export const newProducts: Product[] = [
     uselessScore: 98,
     pointlessRating: '4.96 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-PMA-0000',
-    image: '/images/products/premium-nothing-jar.svg',
+    image: '/images/products/premium-air.svg',
     motionSignature: 'buoyant-float',
     angles: [
-      { id: 'pma-main', label: 'Gauge Cylinder', src: '/images/products/premium-nothing-jar.svg', caption: 'Sight-glass canister with 0.00 BAR dial.' },
-      { id: 'pma-valve', label: 'Purge Crown', src: '/images/products/premium-nothing-jar.svg', caption: 'Anodized Acid Lime knurled top valve.' }
+      { id: 'pma-main', label: 'Gauge Cylinder', src: '/images/products/premium-air.svg', caption: 'Sight-glass canister with 0.00 BAR dial.' },
+      { id: 'pma-valve', label: 'Purge Crown', src: '/images/products/premium-air.svg', caption: 'Anodized Acid Lime knurled top valve.' }
     ],
     specifications: [
       { label: 'Internal Pressure', value: '0.00 BAR Gauge (1 ATM)' },
@@ -402,11 +402,11 @@ export const newProducts: Product[] = [
     uselessScore: 98,
     pointlessRating: '4.96 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-IUM-0060',
-    image: '/images/products/invisible-umbrella.jpg',
+    image: '/images/products/the-invisible-umbrella.svg',
     motionSignature: 'pendulum-sway',
     angles: [
-      { id: 'ium-main', label: '12-Rib Crown', src: '/images/products/invisible-umbrella.jpg', caption: 'Geodesic filament canopy with zero nylon.' },
-      { id: 'ium-handle', label: 'Ebonized Handle', src: '/images/products/invisible-umbrella.jpg', caption: 'Turned oak grip with brass collar.' }
+      { id: 'ium-main', label: '12-Rib Crown', src: '/images/products/the-invisible-umbrella.svg', caption: 'Geodesic filament canopy with zero nylon.' },
+      { id: 'ium-handle', label: 'Ebonized Handle', src: '/images/products/the-invisible-umbrella.svg', caption: 'Turned oak grip with brass collar.' }
     ],
     specifications: [
       { label: 'Waterproofing', value: '0.00% (Direct Downpour)' },
@@ -456,11 +456,11 @@ export const newProducts: Product[] = [
     uselessScore: 96,
     pointlessRating: '4.92 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-GLD-0040',
-    image: '/images/products/luxury-air-box.jpg',
+    image: '/images/products/golden-ice.svg',
     motionSignature: 'monolith-drop',
     angles: [
-      { id: 'gld-main', label: 'Three Cube Array', src: '/images/products/luxury-air-box.jpg', caption: 'Beveled 24k gold cubes on obsidian tray.' },
-      { id: 'gld-tray', label: 'Rocks Tray', src: '/images/products/luxury-air-box.jpg', caption: 'Honed basalt presentation coaster.' }
+      { id: 'gld-main', label: 'Three Cube Array', src: '/images/products/golden-ice.svg', caption: 'Beveled 24k gold cubes on obsidian tray.' },
+      { id: 'gld-tray', label: 'Rocks Tray', src: '/images/products/golden-ice.svg', caption: 'Honed basalt presentation coaster.' }
     ],
     specifications: [
       { label: 'Melting Point', value: '1,064°C (Warm on Arrival)' },
@@ -509,11 +509,11 @@ export const newProducts: Product[] = [
     uselessScore: 99,
     pointlessRating: '4.98 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-NVB-0400',
-    image: '/images/products/unfinished-notebook.jpg',
+    image: '/images/products/the-neverbook.svg',
     motionSignature: 'monolith-drop',
     angles: [
-      { id: 'nvb-main', label: 'Clamped Monolith', src: '/images/products/unfinished-notebook.jpg', caption: 'Charcoal linen volume bolted shut in brass.' },
-      { id: 'nvb-clamp', label: 'Fore-Edge Clamp', src: '/images/products/unfinished-notebook.jpg', caption: 'Welded-thread solid brass compression lock.' }
+      { id: 'nvb-main', label: 'Clamped Monolith', src: '/images/products/the-neverbook.svg', caption: 'Charcoal linen volume bolted shut in brass.' },
+      { id: 'nvb-clamp', label: 'Fore-Edge Clamp', src: '/images/products/the-neverbook.svg', caption: 'Welded-thread solid brass compression lock.' }
     ],
     specifications: [
       { label: 'Readable Pages', value: '0 of 400 (Locked)' },
@@ -562,11 +562,11 @@ export const newProducts: Product[] = [
     uselessScore: 98,
     pointlessRating: '4.97 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-NBX-0888',
-    image: '/images/products/pocket-sized-nothing.jpg',
+    image: '/images/products/nothing-box.svg',
     motionSignature: 'tactile-snap',
     angles: [
-      { id: 'nbx-open', label: 'Nested Void', src: '/images/products/pocket-sized-nothing.jpg', caption: 'Outer CNC lid lifted revealing inner vault.' },
-      { id: 'nbx-gasket', label: 'Acid Lime Seal', src: '/images/products/pocket-sized-nothing.jpg', caption: 'Precision anodized perimeter gasket.' }
+      { id: 'nbx-open', label: 'Nested Void', src: '/images/products/nothing-box.svg', caption: 'Outer CNC lid lifted revealing inner vault.' },
+      { id: 'nbx-gasket', label: 'Acid Lime Seal', src: '/images/products/nothing-box.svg', caption: 'Precision anodized perimeter gasket.' }
     ],
     specifications: [
       { label: 'Nested Layers', value: '2 Empty Boxes' },
@@ -615,11 +615,11 @@ export const newProducts: Product[] = [
     uselessScore: 95,
     pointlessRating: '4.93 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-RCK-1975',
-    image: '/images/products/premium-brick.jpg',
+    image: '/images/products/the-pet-rock.svg',
     motionSignature: 'monolith-drop',
     angles: [
-      { id: 'rck-main', label: 'Collared Specimen', src: '/images/products/premium-brick.jpg', caption: 'Faceted obsidian stone with brass collar.' },
-      { id: 'rck-cushion', label: 'Velvet Bed', src: '/images/products/premium-brick.jpg', caption: 'Tailored dark velvet resting plinth.' }
+      { id: 'rck-main', label: 'Collared Specimen', src: '/images/products/the-pet-rock.svg', caption: 'Faceted obsidian stone with brass collar.' },
+      { id: 'rck-cushion', label: 'Velvet Bed', src: '/images/products/the-pet-rock.svg', caption: 'Tailored dark velvet resting plinth.' }
     ],
     specifications: [
       { label: 'Obedience ("Stay")', value: '100% Perfect' },
@@ -668,11 +668,11 @@ export const newProducts: Product[] = [
     uselessScore: 96,
     pointlessRating: '4.92 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-VNL-0033',
-    image: '/images/products/the-silent-alarm.jpg',
+    image: '/images/products/silent-vinyl.svg',
     motionSignature: 'orbital-spin',
     angles: [
-      { id: 'vnl-main', label: 'Grooveless Disc', src: '/images/products/the-silent-alarm.jpg', caption: '180g mirror LP with Acid Lime label.' },
-      { id: 'vnl-arm', label: 'Floating Tonearm', src: '/images/products/the-silent-alarm.jpg', caption: 'Zero-tracking cantilever arm.' }
+      { id: 'vnl-main', label: 'Grooveless Disc', src: '/images/products/silent-vinyl.svg', caption: '180g mirror LP with Acid Lime label.' },
+      { id: 'vnl-arm', label: 'Floating Tonearm', src: '/images/products/silent-vinyl.svg', caption: 'Zero-tracking cantilever arm.' }
     ],
     specifications: [
       { label: 'Tracklist', value: 'Side A: 22:00 / Side B: 22:00 Silence' },
@@ -722,11 +722,11 @@ export const newProducts: Product[] = [
     uselessScore: 99,
     pointlessRating: '4.98 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-ANV-0030',
-    image: '/images/products/invisible-water.svg',
+    image: '/images/products/crystal-anvil.svg',
     motionSignature: 'monolith-drop',
     angles: [
-      { id: 'anv-main', label: 'Refractive Horn', src: '/images/products/invisible-water.svg', caption: 'Optical borosilicate anvil geometry.' },
-      { id: 'anv-base', label: 'Prismatic Heel', src: '/images/products/invisible-water.svg', caption: 'Acid Lime caustic base plate.' }
+      { id: 'anv-main', label: 'Refractive Horn', src: '/images/products/crystal-anvil.svg', caption: 'Optical borosilicate anvil geometry.' },
+      { id: 'anv-base', label: 'Prismatic Heel', src: '/images/products/crystal-anvil.svg', caption: 'Acid Lime caustic base plate.' }
     ],
     specifications: [
       { label: 'Hammer Tolerance', value: '0 Strikes' },
@@ -773,11 +773,11 @@ export const newProducts: Product[] = [
     uselessScore: 93,
     pointlessRating: '4.87 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-HDP-0018',
-    image: '/images/products/decorative-usb-cable.jpg',
+    image: '/images/products/unwired-headphones.svg',
     motionSignature: 'gyro-sweep',
     angles: [
-      { id: 'hdp-main', label: 'Driverless Cans', src: '/images/products/decorative-usb-cable.jpg', caption: 'Machined aluminum cups with blanked ports.' },
-      { id: 'hdp-band', label: 'Spring Steel Arch', src: '/images/products/decorative-usb-cable.jpg', caption: 'Acid Lime studio clamping headband.' }
+      { id: 'hdp-main', label: 'Driverless Cans', src: '/images/products/unwired-headphones.svg', caption: 'Machined aluminum cups with blanked ports.' },
+      { id: 'hdp-band', label: 'Spring Steel Arch', src: '/images/products/unwired-headphones.svg', caption: 'Acid Lime studio clamping headband.' }
     ],
     specifications: [
       { label: 'Frequency Response', value: '0 Hz – 0 Hz' },
@@ -827,11 +827,11 @@ export const newProducts: Product[] = [
     uselessScore: 96,
     pointlessRating: '4.94 / 5.00 Pointless Stars',
     certificateSerial: 'CERT-USL-CLP-0099',
-    image: '/images/products/unfinished-notebook.jpg',
+    image: '/images/products/24k-paperclip.svg',
     motionSignature: 'buoyant-float',
     angles: [
-      { id: 'clp-main', label: '24K Trombone Loop', src: '/images/products/unfinished-notebook.jpg', caption: 'Continuous solid gold loop on travertine.' },
-      { id: 'clp-plinth', label: 'Travertine Rest', src: '/images/products/unfinished-notebook.jpg', caption: 'Milled stone desk dock.' }
+      { id: 'clp-main', label: '24K Trombone Loop', src: '/images/products/24k-paperclip.svg', caption: 'Continuous solid gold loop on travertine.' },
+      { id: 'clp-plinth', label: 'Travertine Rest', src: '/images/products/24k-paperclip.svg', caption: 'Milled stone desk dock.' }
     ],
     specifications: [
       { label: 'Max Sheets Held', value: '0 (Deforms at 1)' },
@@ -856,5 +856,115 @@ export const newProducts: Product[] = [
     shippingSummary: 'Frontend demo only. Arrives unbent.',
     relatedSlugs: ['the-neverbook', 'useless-scissors', 'golden-ice'],
     accentNote: 'Less tension than a weekend morning.'
+  },
+  {
+    id: 'prod-29',
+    slug: 'aero-spoiler-bookend',
+    sku: 'USL-029-SPO',
+    name: 'AERO™ SPOILER BOOKEND',
+    subtitle: 'Full-carbon swan-neck Formula rear wing generating 0.00 N downforce on stationery.',
+    price: 19999,
+    category: 'Motorsport Absurdia',
+    collectionId: 'motorsport-absurdia',
+    badge: 'LIMITED EDITION',
+    isNewArrival: true,
+    isLimitedEdition: true,
+    limitedEditionCount: 'Edition of 60 Wind-Tunnel Wings',
+    availabilityLabel: 'Fictional Demo Edition — 0.00 N Stationary Lift',
+    shortDescription:
+      'Dual-element 2×2 twill carbon-fiber rear wing bolted via machined aluminum swan-neck pylons onto a honed travertine plinth.',
+    detailedDescription:
+      'In Grand Prix paddock engineering, a dual-element DRS rear wing bends airflow at 320 km/h. Mounted permanently inside your study on honed travertine, the AERO™ SPOILER BOOKEND produces 0.00 Newtons of downforce while looking alarmingly fast next to unread architecture monographs.',
+    whyItExists:
+      'Because ordinary brass bookends lack DRS endplates, Acid Lime aerodynamic strakes, and tunnel-tested wind arrogance.',
+    originStory:
+      'Decommissioned after an aerodynamicist accidentally installed a rear wing backwards in an editorial meeting room.',
+    uselessScore: 97,
+    pointlessRating: '4.96 / 5.00 Pointless Stars',
+    certificateSerial: 'CERT-USL-SPO-0060',
+    image: '/images/products/aero-spoiler-bookend.svg',
+    motionSignature: 'orbital-spin',
+    angles: [
+      { id: 'spo-main', label: 'Swan-Neck Profile', src: '/images/products/aero-spoiler-bookend.svg', caption: 'Carbon mainplane, upper DRS flap & lime strakes.' },
+      { id: 'spo-pylon', label: 'Travertine Plinth', src: '/images/products/aero-spoiler-bookend.svg', caption: 'Bead-blasted aluminum pylons on stone.' }
+    ],
+    specifications: [
+      { label: 'Peak Downforce @ 0 km/h', value: '0.00 N' },
+      { label: 'DRS Activation Angle', value: 'Permanently Locked' },
+      { label: 'Shell Layup', value: '2×2 Autoclave Twill Carbon' },
+      { label: 'Span', value: '320 mm Desktop Width' }
+    ],
+    materialsAndDimensions: [
+      'Wing Foil: Clearcoated 2×2 twill carbon composite',
+      'Pylons: CNC 6061 aluminum swan-neck uprights',
+      'Base: Honed Roman travertine block (1.85 kg)'
+    ],
+    whatsIncluded: [
+      '1 × AERO™ SPOILER BOOKEND',
+      '1 × Zero-Drag Wind Tunnel Certificate',
+      '1 × Travertine Presentation Block'
+    ],
+    careInstructions: [
+      'Dust leading edge with microfiber at 0 km/h.',
+      'Pairs aggressively with FULL WET™ TYRE.'
+    ],
+    shippingSummary: 'Frontend demo only. Zero aerodynamic load.',
+    relatedSlugs: ['full-wet-tyre', 'the-pitwall-wheel', 'zero-lap-helmet'],
+    accentNote: 'Built for stationery exceeding 0 km/h.'
+  },
+  {
+    id: 'prod-30',
+    slug: 'inkless-fountain-pen',
+    sku: 'USL-030-PEN',
+    name: 'INKLESS™ FOUNTAIN PEN',
+    subtitle: 'Hand-turned black resin barrel fitted with a solid unsplit 24K gold nib & dry inkwell.',
+    price: 13499,
+    category: 'Void Stationery',
+    collectionId: 'void-stationery',
+    badge: 'LIMITED EDITION',
+    isNewArrival: true,
+    isLimitedEdition: true,
+    limitedEditionCount: 'Edition of 150 Unsplit Nibs',
+    availabilityLabel: 'Fictional Demo Edition — 0.00 mL Ink Capacity',
+    shortDescription:
+      'Classical piston-style cigar silhouette machined from obsidian acrylic with a slit-free solid 24K gold nib that leaves zero marks.',
+    detailedDescription:
+      'Traditional fountain pens demand messy ink bottles, clogged feeds, and daily maintenance. INKLESS™ removes the nib slit, ink channel, and converter altogether—pairing a gleaming solid 24K gold point with a sculptural hollowed optical-glass inkwell filled strictly with ambient oxygen.',
+    whyItExists:
+      'For high-stakes boardrooms where gesturing decisively over contracts matters infinitely more than signing anything binding.',
+    originStory:
+      'Requested by a collector who loved fountain pen silhouettes on walnut desks but despised all paperwork.',
+    uselessScore: 96,
+    pointlessRating: '4.93 / 5.00 Pointless Stars',
+    certificateSerial: 'CERT-USL-PEN-0150',
+    image: '/images/products/inkless-fountain-pen.svg',
+    motionSignature: 'tactile-snap',
+    angles: [
+      { id: 'pen-main', label: 'Obsidian Barrel & Gold Nib', src: '/images/products/inkless-fountain-pen.svg', caption: 'Mirror black acrylic with solid unsplit 24k nib.' },
+      { id: 'pen-well', label: 'Dry Crystal Inkwell', src: '/images/products/inkless-fountain-pen.svg', caption: 'Machined crystal desk rest with zero ink.' }
+    ],
+    specifications: [
+      { label: 'Ink Feed Slit', value: 'None (Solid Unsplit 24K)' },
+      { label: 'Line Width', value: '0.00 mm Invisible' },
+      { label: 'Reservoir Volume', value: '0.00 mL Optical Cavity' },
+      { label: 'Weight (With Well)', value: '410 g Total Presence' }
+    ],
+    materialsAndDimensions: [
+      'Barrel: Piano-polished obsidian acrylic resin',
+      'Nib & Rings: Solid brushed 24k gold trim',
+      'Dock: Beveled lead-crystal dry inkwell block'
+    ],
+    whatsIncluded: [
+      '1 × INKLESS™ FOUNTAIN PEN',
+      '1 × Empty Crystal Inkwell Rest',
+      '1 × Certificate of Non-Binding Signature'
+    ],
+    careInstructions: [
+      'Dip ceremoniously into dry crystal inkwell before empty pages.',
+      'Pair exclusively with THE NEVERBOOK™ or UNFINISHED NOTEBOOK.'
+    ],
+    shippingSummary: 'Frontend demo only. Guaranteed zero leaks forever.',
+    relatedSlugs: ['the-neverbook', 'unfinished-notebook', '24k-paperclip'],
+    accentNote: 'Signs anything with zero legal trace.'
   }
 ]

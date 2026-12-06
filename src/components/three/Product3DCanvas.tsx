@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
@@ -332,6 +332,7 @@ interface Product3DCanvasProps {
   showHud?: boolean
   showWireframeToggle?: boolean
   autoSpin?: boolean
+  viewportGated?: boolean
   renderMode?: RenderShaderMode
   cameraPreset?: [number, number, number]
   className?: string
@@ -346,16 +347,36 @@ export const Product3DCanvas: React.FC<Product3DCanvasProps> = ({
   showHud = true,
   showWireframeToggle = true,
   autoSpin = true,
+  viewportGated = false,
   renderMode: externalRenderMode,
   cameraPreset,
   className = 'h-[420px] sm:h-[520px]'
 }) => {
   const webglSupported = useWebGLSupport()
+  const hostRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(!viewportGated)
   const [manualExplode, setManualExplode] = useState(0)
   const [zoomOffset, setZoomOffset] = useState(0)
   const [internalMode, setInternalMode] = useState<RenderShaderMode>('studio')
   const [resetKey, setResetKey] = useState(0)
   const [prevSlug, setPrevSlug] = useState(slug)
+
+  useEffect(() => {
+    if (!viewportGated) return
+    const el = hostRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) setInView(entry.isIntersecting)
+      },
+      { rootMargin: '20px 0px', threshold: 0.02 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [viewportGated])
+
+  const shouldRenderCanvas = !viewportGated || inView
 
   if (slug !== prevSlug) {
     setPrevSlug(slug)
@@ -372,34 +393,39 @@ export const Product3DCanvas: React.FC<Product3DCanvasProps> = ({
   return (
     <WebGLErrorBoundary fallback={fallbackNode}>
       <div
+        ref={hostRef}
         className={`relative w-full overflow-hidden select-none ${className}`}
         aria-label={`Interactive 3D model of ${productName}. Drag to rotate.`}
       >
-        <Canvas
-          key={resetKey}
-          shadows
-          dpr={[1, 2]}
-          camera={{ position: cameraPreset || [0, 0.35, 5.2], fov: 38 }}
-          gl={{
-            antialias: true,
-            alpha: true,
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.08
-          }}
-          className="h-full w-full cursor-grab active:cursor-grabbing touch-pan-y"
-        >
-          <SceneRig
-            slug={slug}
-            motionSignature={motionSignature}
-            scrollStateRef={scrollStateRef}
-            manualExplode={manualExplode}
-            manualZoomOffset={zoomOffset}
-            autoSpin={autoSpin}
-            dark={dark}
-            renderMode={activeRenderMode}
-            cameraPreset={cameraPreset}
-          />
-        </Canvas>
+        {shouldRenderCanvas ? (
+          <Canvas
+            key={resetKey}
+            shadows
+            dpr={[1, 2]}
+            camera={{ position: cameraPreset || [0, 0.35, 5.2], fov: 38 }}
+            gl={{
+              antialias: true,
+              alpha: true,
+              toneMapping: THREE.ACESFilmicToneMapping,
+              toneMappingExposure: 1.08
+            }}
+            className="h-full w-full cursor-grab active:cursor-grabbing touch-pan-y"
+          >
+            <SceneRig
+              slug={slug}
+              motionSignature={motionSignature}
+              scrollStateRef={scrollStateRef}
+              manualExplode={manualExplode}
+              manualZoomOffset={zoomOffset}
+              autoSpin={autoSpin}
+              dark={dark}
+              renderMode={activeRenderMode}
+              cameraPreset={cameraPreset}
+            />
+          </Canvas>
+        ) : (
+          fallbackNode
+        )}
 
         {showHud && (
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
@@ -510,10 +536,38 @@ interface Product3DCardCanvasProps {
   className?: string
 }
 
+const MAX_CARD_WEBGL_SLOTS = 6
+const activeCardSlots = new Set<string>()
+const slotListeners = new Map<string, (granted: boolean) => void>()
+
+function claimCardSlot(id: string) {
+  if (activeCardSlots.has(id)) {
+    // Refresh LRU order
+    activeCardSlots.delete(id)
+    activeCardSlots.add(id)
+    return
+  }
+  if (activeCardSlots.size >= MAX_CARD_WEBGL_SLOTS) {
+    const oldest = activeCardSlots.values().next().value as string | undefined
+    if (oldest) {
+      activeCardSlots.delete(oldest)
+      slotListeners.get(oldest)?.(false)
+    }
+  }
+  activeCardSlots.add(id)
+  slotListeners.get(id)?.(true)
+}
+
+function releaseCardSlot(id: string) {
+  if (activeCardSlots.delete(id)) {
+    slotListeners.get(id)?.(false)
+  }
+}
+
 /**
- * Viewport-gated WebGL 3D card stage:
- * Mounts a lightweight real Three.js Canvas only while visible/near viewport
- * so multi-card catalog grids stay within browser WebGL context limits cleanly.
+ * Viewport-gated + pooled WebGL 3D card stage:
+ * Caps simultaneous mounted card WebGL canvases to MAX_CARD_WEBGL_SLOTS
+ * so 30-item catalog grids never exceed browser WebGL context limits.
  */
 export const Product3DCardCanvas: React.FC<Product3DCardCanvasProps> = ({
   slug,
@@ -523,9 +577,19 @@ export const Product3DCardCanvas: React.FC<Product3DCardCanvasProps> = ({
   hovered = false,
   className = 'h-full w-full'
 }) => {
+  const slotId = useId()
   const hostRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
+  const [hasSlot, setHasSlot] = useState(false)
   const webglSupported = useWebGLSupport()
+
+  useEffect(() => {
+    slotListeners.set(slotId, setHasSlot)
+    return () => {
+      slotListeners.delete(slotId)
+      releaseCardSlot(slotId)
+    }
+  }, [slotId])
 
   useEffect(() => {
     const el = hostRef.current
@@ -540,11 +604,20 @@ export const Product3DCardCanvas: React.FC<Product3DCardCanvasProps> = ({
           setInView(entry.isIntersecting)
         }
       },
-      { rootMargin: '40px 0px', threshold: 0.05 }
+      { rootMargin: '0px', threshold: 0.02 }
     )
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    if (!webglSupported) return
+    if (inView || hovered) {
+      claimCardSlot(slotId)
+    } else {
+      releaseCardSlot(slotId)
+    }
+  }, [webglSupported, inView, hovered, slotId])
 
   const fallbackNode = (
     <WireframeStandbyPlate
@@ -561,7 +634,7 @@ export const Product3DCardCanvas: React.FC<Product3DCardCanvasProps> = ({
       className={`relative overflow-hidden ${className}`}
       aria-label={`Interactive 3D view of ${productName}`}
     >
-      {webglSupported && inView ? (
+      {webglSupported && hasSlot && (inView || hovered) ? (
         <WebGLErrorBoundary fallback={fallbackNode}>
           <Canvas
             dpr={[1, 1.35]}

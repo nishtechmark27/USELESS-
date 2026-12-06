@@ -9,7 +9,7 @@ export interface ScrollKeyframe {
 export interface ProductScrollProfile {
   motionName: string
   bgKeyword: string
-  theme: 'dark-to-cream' | 'cream-to-dark' | 'dark-to-lime' | 'cream-to-lime'
+  theme: 'dark-to-cream' | 'cream-to-dark'
   heroFrom: ScrollKeyframe
   beat1: ScrollKeyframe
   beat2: ScrollKeyframe
@@ -22,7 +22,7 @@ export interface ProductScrollProfile {
   ]
 }
 
-export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
+const CORE_PROFILES: Record<string, ProductScrollProfile> = {
   'premium-brick': {
     motionName: 'Monolithic Gravity Drop',
     bgKeyword: 'GRAVITY',
@@ -160,9 +160,9 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
         stat: '0% COVERAGE'
       },
       {
-        eyebrow: '02 / TURNED WALNUT',
+        eyebrow: '02 / LACQUERED ASH',
         title: 'Architectural Grip',
-        detail: 'American black walnut handle and brushed brass collar feel unmistakably refined in monsoon winds.',
+        detail: 'Matte black J-hook handle and optical glass tension struts feel unmistakably refined in monsoon winds.',
         stat: '980 MM SPAN'
       },
       {
@@ -216,13 +216,13 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
       {
         eyebrow: '01 / PINLESS BRASS',
         title: 'Fits Zero Ports',
-        detail: 'CNC-turned C36000 solid brass terminators guarantee zero bandwidth, zero wattage, and zero dongles.',
+        detail: 'CNC-turned solid cylindrical brass terminators guarantee zero bandwidth and zero dongles.',
         stat: '0 GBPS SPEED'
       },
       {
         eyebrow: '02 / BRAIDED DRAPE',
         title: 'Sculptural Desk Rhythm',
-        detail: '1.5 meters of heavyweight matte obsidian textile engineered purely to coil beside ceramic espresso cups.',
+        detail: '1.5 meters of heavyweight obsidian-and-gold weave engineered purely to coil on limestone.',
         stat: '1,500 MM COIL'
       },
       {
@@ -274,9 +274,9 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
     parallaxRingRotate: 60,
     beats: [
       {
-        eyebrow: '01 / SPLINE JOINERY',
-        title: '45° Mitered Walnut',
-        detail: 'Kiln-dried oiled walnut inlaid with brushed brass encloses nothing except your own limewash wall.',
+        eyebrow: '01 / MITERED JOINERY',
+        title: '45° Oiled Walnut',
+        detail: 'Kiln-dried walnut with continuous brushed brass inner lip encloses your bare limewash wall.',
         stat: '42 MM DEPTH'
       },
       {
@@ -288,7 +288,7 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
       {
         eyebrow: '03 / BIENNALE READY',
         title: 'Curatorial Tension',
-        detail: 'Includes a solid brass title plaque reading "Untitled Wall" for effortless gallery authority.',
+        detail: 'Celebrates negative wall space with museum-grade joinery.',
         stat: '93% USELESS'
       }
     ]
@@ -310,9 +310,9 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
         stat: '0 DB RING'
       },
       {
-        eyebrow: '02 / SAPPHIRE MATTE',
+        eyebrow: '02 / RECESSED DIAL',
         title: 'Bedside Quietude',
-        detail: 'Bead-blasted obsidian aluminum sits on travertine without glowing harsh blue numbers at 03:00 AM.',
+        detail: 'Bead-blasted obsidian aluminum sits on travertine with a flush side button and zero harsh glow.',
         stat: '100% SNOOZE'
       },
       {
@@ -335,14 +335,14 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
     beats: [
       {
         eyebrow: '01 / GRADE-5 TITANIUM',
-        title: 'Machined EDC Capsule',
-        detail: 'Precision CNC Ti-6Al-4V shell lined in matte black Japanese velvet to transport 12 cm³ of void.',
+        title: 'Chamfered EDC Vault',
+        detail: 'Octagonal-cornered Ti-6Al-4V shell lined in matte black velvet to carry 12 cm³ of pure void.',
         stat: '12 CM³ VOID'
       },
       {
-        eyebrow: '02 / MAGNETIC SNAP',
+        eyebrow: '02 / 3-BARREL HINGE',
         title: 'Theatrical Reveal',
-        detail: 'Click open the micro-detent hinge at dinner parties to dramatically reveal absolute emptiness.',
+        detail: 'Click open the precision hinge at dinner parties to dramatically reveal absolute emptiness.',
         stat: '58 × 38 MM'
       },
       {
@@ -370,9 +370,9 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
         stat: '1.42 KG ORB'
       },
       {
-        eyebrow: '02 / BRASS HALO',
-        title: 'Controlled Inertia',
-        detail: 'A separate brushed solid brass resting ring keeps 2.9 g/cm³ of stone perfectly poised.',
+        eyebrow: '02 / STANDING BRASS RING',
+        title: 'Balanced Pairing',
+        detail: 'Accompanied by an upright brushed solid brass cylinder ring resting beside the basalt sphere.',
         stat: '82 MM DIA'
       },
       {
@@ -382,487 +382,199 @@ export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
         stat: '91% USELESS'
       }
     ]
-  },
-  'full-wet-tyre': {
-    motionName: 'Monsoon Slick Orbital Lock',
-    bgKeyword: 'HYDRO',
-    theme: 'dark-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.9, rotate: -14, borderRadius: '9999px' },
-    beat1: { xPercent: 18, yPercent: -2, scale: 1.08, rotate: 24, borderRadius: '28px' },
-    beat2: { xPercent: -16, yPercent: 4, scale: 1.22, rotate: -18, borderRadius: '0px' },
+  }
+}
+
+function makeExtraProfile(
+  motionName: string,
+  bgKeyword: string,
+  theme: 'dark-to-cream' | 'cream-to-dark',
+  rotDir: number,
+  b1: [string, string, string, string],
+  b2: [string, string, string, string],
+  b3: [string, string, string, string]
+): ProductScrollProfile {
+  return {
+    motionName,
+    bgKeyword,
+    theme,
+    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: -5 * rotDir, borderRadius: '8px' },
+    beat1: { xPercent: -14 * rotDir, yPercent: -3, scale: 1.08, rotate: 5 * rotDir, borderRadius: '18px' },
+    beat2: { xPercent: 14 * rotDir, yPercent: 3, scale: 1.2, rotate: -4 * rotDir, borderRadius: '12px' },
     beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 220,
+    parallaxRingRotate: 160 * rotDir,
     beats: [
-      {
-        eyebrow: '01 / WET COMPOUND #1D6FE8',
-        title: '85 Liters Per Second',
-        detail: 'Deep directional drainage grooves disperse heavy monsoon water inside dry apartments.',
-        stat: '0 KM DRIVEN'
-      },
-      {
-        eyebrow: '02 / FORGED 10-SPOKE',
-        title: 'Anodized Center Lock',
-        detail: 'Machined forged rim explodes cleanly to expose zero brake heat and full paddock poise.',
-        stat: '305 MM WIDE'
-      },
-      {
-        eyebrow: '03 / PARQUET SPEC',
-        title: 'Zero Pitstop Required',
-        detail: 'Never wears down, never grains, and never asks your race engineer to box for slicks.',
-        stat: '99% USELESS'
-      }
-    ]
-  },
-  'furry-wine-glass': {
-    motionName: 'Chinchilla Goblet Float',
-    bgKeyword: 'PLUSH',
-    theme: 'cream-to-dark',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: -5, borderRadius: '9999px' },
-    beat1: { xPercent: -15, yPercent: -4, scale: 1.08, rotate: 9, borderRadius: '24px' },
-    beat2: { xPercent: 16, yPercent: 3, scale: 1.18, rotate: -10, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 135,
-    beats: [
-      {
-        eyebrow: '01 / UNWASHABLE COUTURE',
-        title: 'Bespoke Fleece Upholstery',
-        detail: 'Hand-blown crystal goblet dressed permanently in damp-retaining runway shearling.',
-        stat: '100% STATIC'
-      },
-      {
-        eyebrow: '02 / BORDEAUX HAZARD',
-        title: 'Removable Rim Hazard',
-        detail: 'Separates in 3D view so curators can inspect the impossible intersection of wool and glass.',
-        stat: '0% DISHWASHER'
-      },
-      {
-        eyebrow: '03 / DINNER CONVERSATION',
-        title: 'Silences Every Table',
-        detail: 'Guarantees guests talk about your glassware before noticing what vintage you poured.',
-        stat: '97% USELESS'
-      }
-    ]
-  },
-  'useless-scissors': {
-    motionName: 'Welded Couture Pendulum',
-    bgKeyword: 'WELDED',
-    theme: 'dark-to-cream',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.94, rotate: 12, borderRadius: '0px' },
-    beat1: { xPercent: 16, yPercent: 5, scale: 1.1, rotate: -16, borderRadius: '18px' },
-    beat2: { xPercent: -18, yPercent: -4, scale: 1.24, rotate: 20, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: -165,
-    beats: [
-      {
-        eyebrow: '01 / ZERO APERTURE',
-        title: 'Laser-Locked at 0.0°',
-        detail: 'Japanese crucible blades fused shut forever by master silversmiths for pure peace of mind.',
-        stat: '0 MM GAP'
-      },
-      {
-        eyebrow: '02 / 24K FINGER LOOPS',
-        title: 'Couture Ergonomics',
-        detail: 'Heavy gold-plated handles feel profoundly serious while refusing to sever ribbon.',
-        stat: '420 G WEIGHT'
-      },
-      {
-        eyebrow: '03 / PURE SCULPTURE',
-        title: 'Zero Paper Harmed',
-        detail: 'Safe around priceless manuscripts, silk tailoring, and impulsive DIY bangs.',
-        stat: '98% USELESS'
-      }
-    ]
-  },
-  'the-pitwall-wheel': {
-    motionName: 'Telemetry Gyro Sweep',
-    bgKeyword: 'STRATEGY',
-    theme: 'dark-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.91, rotate: -10, borderRadius: '20px' },
-    beat1: { xPercent: -17, yPercent: 2, scale: 1.1, rotate: 16, borderRadius: '10px' },
-    beat2: { xPercent: 17, yPercent: -4, scale: 1.22, rotate: -15, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 195,
-    beats: [
-      {
-        eyebrow: '01 / BOX FOR NOTHING',
-        title: 'Live Zero Telemetry',
-        detail: 'Crisp OLED reads 0000 RPM and +0.000s gap regardless of how furiously you paddle-shift.',
-        stat: '12 PLACEBO DIALS'
-      },
-      {
-        eyebrow: '02 / FORGED CARBON',
-        title: 'Alcantara Side Grips',
-        detail: 'Explodes the billet quick-release hub and anodized rotary switches away from the chassis.',
-        stat: '0 CARS LINKED'
-      },
-      {
-        eyebrow: '03 / RADIO SILENCE',
-        title: 'Peak Armchair Authority',
-        detail: 'Issue imaginary undercut commands from your couch without an FIA superlicense.',
-        stat: '99% USELESS'
-      }
-    ]
-  },
-  'zero-lap-helmet': {
-    motionName: 'Opaque Aero Turbulence',
-    bgKeyword: 'BLIND',
-    theme: 'dark-to-cream',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.93, rotate: 8, borderRadius: '9999px' },
-    beat1: { xPercent: 15, yPercent: -5, scale: 1.09, rotate: -12, borderRadius: '36px' },
-    beat2: { xPercent: -16, yPercent: 4, scale: 1.2, rotate: 14, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 160,
-    beats: [
-      {
-        eyebrow: '01 / ZERO VISIBILITY',
-        title: '100% Opaque Titanium',
-        detail: 'Mirror-coated cobalt visor blocks sun glare, oncoming corners, and ambient reality.',
-        stat: '0% LIGHT PASS'
-      },
-      {
-        eyebrow: '02 / WIND TUNNEL SHELL',
-        title: 'Lime Aero Vortex Wing',
-        detail: 'Separates the carbon dome from its chin spoiler and acid-lime rear stabilizer.',
-        stat: '0.21 CD DRAG'
-      },
-      {
-        eyebrow: '03 / STATIONARY SAFETY',
-        title: 'Never Left Pitlane',
-        detail: 'Certified exclusively for standing motionless beside modern coffee tables.',
-        stat: '98% USELESS'
-      }
-    ]
-  },
-  'participation-trophy-2': {
-    motionName: 'Zeroth Place Ascension',
-    bgKeyword: 'AVERAGE',
-    theme: 'cream-to-dark',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.9, rotate: -6, borderRadius: '0px' },
-    beat1: { xPercent: -14, yPercent: -5, scale: 1.08, rotate: 8, borderRadius: '14px' },
-    beat2: { xPercent: 14, yPercent: 3, scale: 1.18, rotate: -8, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: -125,
-    beats: [
-      {
-        eyebrow: '01 / SOLID TOP SEAL',
-        title: '0th Place Honors',
-        detail: 'Mirror-gold lathe chalice engraved to celebrate attending the meeting you could have skipped.',
-        stat: '0 MEDALS WON'
-      },
-      {
-        eyebrow: '02 / OBSIDIAN PLINTH',
-        title: 'Heavy Marble Gravity',
-        detail: 'Explodes handles and pedestal apart to reveal unnecessary brass internal ballast.',
-        stat: '3.10 KG BRASS'
-      },
-      {
-        eyebrow: '03 / UNCONTESTED VICTORY',
-        title: 'Zero Effort Required',
-        detail: 'Bestowed automatically to anyone who manages to keep breathing on schedule.',
-        stat: '96% USELESS'
-      }
-    ]
-  },
-  'premium-air': {
-    motionName: 'Barometric Levitation',
-    bgKeyword: 'AMBIENT',
-    theme: 'cream-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: -4, borderRadius: '9999px' },
-    beat1: { xPercent: 15, yPercent: -6, scale: 1.1, rotate: 10, borderRadius: '20px' },
-    beat2: { xPercent: -14, yPercent: 4, scale: 1.2, rotate: -10, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 145,
-    beats: [
-      {
-        eyebrow: '01 / 0.00 BAR GAUGE',
-        title: 'Ambient Equilibrium',
-        detail: 'Pressurized exclusively to whatever atmospheric pressure already surrounds your hallway.',
-        stat: '78% NITROGEN'
-      },
-      {
-        eyebrow: '02 / MILLED ALLOY CANISTER',
-        title: 'Pop-Top Valve Assembly',
-        detail: 'Scroll reveals the separated neon dust cap, brass manifold, and printed zero dial.',
-        stat: '21% OXYGEN'
-      },
-      {
-        eyebrow: '03 / SINGLE EXHALE',
-        title: 'Instant Indistinguishability',
-        detail: 'Once opened, merges seamlessly with the exact room air you were already breathing.',
-        stat: '100% USELESS'
-      }
-    ]
-  },
-  'the-invisible-umbrella': {
-    motionName: 'Zero Canopy Pendulum',
-    bgKeyword: 'DRENCHED',
-    theme: 'dark-to-cream',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.9, rotate: 14, borderRadius: '9999px' },
-    beat1: { xPercent: -16, yPercent: 4, scale: 1.09, rotate: -16, borderRadius: '24px' },
-    beat2: { xPercent: 15, yPercent: -4, scale: 1.21, rotate: 14, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: -190,
-    beats: [
-      {
-        eyebrow: '01 / SKELETAL ARCHITECTURE',
-        title: '8 Matte Carbon Ribs',
-        detail: 'Full Savile-grade radial rib cage engineered without a single thread of hydrophobic cloth.',
-        stat: '0% COVERAGE'
-      },
-      {
-        eyebrow: '02 / GHOST PERIMETER',
-        title: 'Luminous Perimeter Guide',
-        detail: 'Acid-lime hairline ring traces where a practical canopy ought to exist.',
-        stat: '100% RAINFALL'
-      },
-      {
-        eyebrow: '03 / WALNUT CROOK',
-        title: 'Dramatic Wet Stroll',
-        detail: 'Allows you to walk proudly through thunderstorms with zero obstructed views.',
-        stat: '99% USELESS'
-      }
-    ]
-  },
-  'golden-ice': {
-    motionName: 'Bullion Melt Illusion',
-    bgKeyword: 'MELTLESS',
-    theme: 'dark-to-cream',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: -10, borderRadius: '18px' },
-    beat1: { xPercent: 15, yPercent: -3, scale: 1.12, rotate: 14, borderRadius: '10px' },
-    beat2: { xPercent: -14, yPercent: 4, scale: 1.24, rotate: -12, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 140,
-    beats: [
-      {
-        eyebrow: '01 / THERMAL NEUTRALITY',
-        title: 'Never Dilutes Scotch',
-        detail: 'Maintains room temperature forever while threatening delicate crystal tumbler bottoms.',
-        stat: '1,064°C MELT'
-      },
-      {
-        eyebrow: '02 / TWIN INGOT SET',
-        title: 'Frosted Quartz Coaster',
-        detail: 'Scroll detaches both tumbled bullion cubes above their translucent pedestal.',
-        stat: '420 G BULLION'
-      },
-      {
-        eyebrow: '03 / MAXIMUM CLINK',
-        title: 'Unnecessary Opulence',
-        detail: 'Makes every sip of tap water taste faintly of questionable financial priorities.',
-        stat: '94% USELESS'
-      }
-    ]
-  },
-  'the-neverbook': {
-    motionName: 'Monolith Spine Seal',
-    bgKeyword: 'CLOSED',
-    theme: 'dark-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.94, rotate: -8, borderRadius: '4px' },
-    beat1: { xPercent: -15, yPercent: 2, scale: 1.1, rotate: 12, borderRadius: '12px' },
-    beat2: { xPercent: 14, yPercent: -2, scale: 1.22, rotate: -10, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 130,
-    beats: [
-      {
-        eyebrow: '01 / ZERO-HINGE SEAL',
-        title: 'Fused Acid-Lime Spine',
-        detail: 'CNC-milled from one solid anodized slab so zero stray thoughts can enter.',
-        stat: '0 PAGES INSIDE'
-      },
-      {
-        eyebrow: '02 / WRITER BLOCK CURE',
-        title: 'Brass Display Rest',
-        detail: 'Explodes the cover badge, neon spine seal, and brass exhibition cradle.',
-        stat: '0 WORDS WRITTEN'
-      },
-      {
-        eyebrow: '03 / TOTAL EXEMPTION',
-        title: 'Forever Unedited',
-        detail: 'Look thoughtful during board meetings without committing to a single bullet point.',
-        stat: '98% USELESS'
-      }
-    ]
-  },
-  'nothing-box': {
-    motionName: 'Void Cube Tesseract',
-    bgKeyword: 'EMPTY',
-    theme: 'dark-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.91, rotate: 10, borderRadius: '0px' },
-    beat1: { xPercent: 16, yPercent: 4, scale: 1.09, rotate: -14, borderRadius: '16px' },
-    beat2: { xPercent: -16, yPercent: -4, scale: 1.22, rotate: 18, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 210,
-    beats: [
-      {
-        eyebrow: '01 / NESTED EMPTINESS',
-        title: 'Wireframe Void Core',
-        detail: 'Opening the matte obsidian lid reveals a neon geometric cube containing precisely nothing.',
-        stat: '100% VOID'
-      },
-      {
-        eyebrow: '02 / ZERO BATTERY',
-        title: 'Velvet Seal Float',
-        detail: 'Smooth scroll lifts the precision lid to expose certified interior absence.',
-        stat: '0.00 G PAYLOAD'
-      },
-      {
-        eyebrow: '03 / UNIVERSAL GIFT',
-        title: 'Ideal For Everyone',
-        detail: 'Answers "I don’t want anything" with laboratory-grade literalism.',
-        stat: '100% USELESS'
-      }
-    ]
-  },
-  'the-pet-rock': {
-    motionName: 'Sedimentary Stillness',
-    bgKeyword: 'BASALT',
-    theme: 'cream-to-dark',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.93, rotate: -4, borderRadius: '28px' },
-    beat1: { xPercent: -15, yPercent: 5, scale: 1.1, rotate: 12, borderRadius: '20px' },
-    beat2: { xPercent: 14, yPercent: -3, scale: 1.2, rotate: -8, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 95,
-    beats: [
-      {
-        eyebrow: '01 / SILENT COMPANION',
-        title: 'Non-Responsive Basalt',
-        detail: 'Zero cloud subscription, zero barking at couriers, and complete emotional availability.',
-        stat: '0 CALORIES/DAY'
-      },
-      {
-        eyebrow: '02 / SADDLE LEATHER BED',
-        title: 'Museum Specimen Base',
-        detail: 'Separates the geological specimen, leather cushion, and engraved exhibition plinth.',
-        stat: '2.1M YRS OLD'
-      },
-      {
-        eyebrow: '03 / LIFETIME LOYALTY',
-        title: 'Always Stays Put',
-        detail: 'Remains faithfully exactly where you forgot it three months ago.',
-        stat: '95% USELESS'
-      }
-    ]
-  },
-  'silent-vinyl': {
-    motionName: 'Audiophile Zero RPM',
-    bgKeyword: 'MUTE',
-    theme: 'dark-to-lime',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: -18, borderRadius: '9999px' },
-    beat1: { xPercent: 16, yPercent: -2, scale: 1.09, rotate: 22, borderRadius: '9999px' },
-    beat2: { xPercent: -15, yPercent: 3, scale: 1.22, rotate: -20, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 240,
-    beats: [
-      {
-        eyebrow: '01 / 180G PURE SILENCE',
-        title: '00:00 Side A & B',
-        detail: 'Mastered on heavyweight virgin vinyl containing zero grooves, zero hiss, and zero chords.',
-        stat: '0.0 DB OUTPUT'
-      },
-      {
-        eyebrow: '02 / BRASS STABILIZER',
-        title: 'Precision Platter Lift',
-        detail: 'Explodes the solid brass record weight above the spinning Acid Lime label.',
-        stat: '33.3 RPM'
-      },
-      {
-        eyebrow: '03 / LOUNGE PURITY',
-        title: 'Pure Analogue Quiet',
-        detail: 'Sounds noticeably warmer than digital silence on high-end tube amplifiers.',
-        stat: '98% USELESS'
-      }
-    ]
-  },
-  'crystal-anvil': {
-    motionName: 'Fragile Tonnage Suspension',
-    bgKeyword: 'SHATTER',
-    theme: 'cream-to-dark',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.92, rotate: 6, borderRadius: '0px' },
-    beat1: { xPercent: -16, yPercent: -4, scale: 1.1, rotate: -10, borderRadius: '18px' },
-    beat2: { xPercent: 16, yPercent: 4, scale: 1.22, rotate: 10, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: -140,
-    beats: [
-      {
-        eyebrow: '01 / OPTICAL LEAD CRYSTAL',
-        title: 'Hit Nothing With It',
-        detail: 'Classic London horn silhouette hand-cast from refractive lead glass that fears hammers.',
-        stat: '1.62 IOR GLASS'
-      },
-      {
-        eyebrow: '02 / REFRACTIVE WAIST',
-        title: 'Three-Piece Fracture View',
-        detail: 'Detaches the horn, faceted neck, and foot plinth without risking a single chip.',
-        stat: '0 STRIKES MAX'
-      },
-      {
-        eyebrow: '03 / FORGE PARODY',
-        title: 'Pure Studio Vulnerability',
-        detail: 'Commands heavy industrial presence while requiring feather-duster maintenance.',
-        stat: '97% USELESS'
-      }
-    ]
-  },
-  'unwired-headphones': {
-    motionName: 'Zero-Driver Acoustic Halo',
-    bgKeyword: 'OFFLINE',
-    theme: 'dark-to-cream',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.91, rotate: -10, borderRadius: '9999px' },
-    beat1: { xPercent: 16, yPercent: -3, scale: 1.1, rotate: 14, borderRadius: '28px' },
-    beat2: { xPercent: -15, yPercent: 4, scale: 1.2, rotate: -12, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: 175,
-    beats: [
-      {
-        eyebrow: '01 / NO BLUETOOTH CHIP',
-        title: 'Zero Active Noise',
-        detail: 'Hollow titanium acoustic shells house no speakers, no DACs, and no dead batteries.',
-        stat: '0 OHMS AUDIO'
-      },
-      {
-        eyebrow: '02 / SPRING STEEL ARCH',
-        title: 'Exploded Studio Cans',
-        detail: 'Scroll slides the lambskin ear cups outward to verify complete internal emptiness.',
-        stat: '100% PEACEFUL'
-      },
-      {
-        eyebrow: '03 / COMMUTE SHIELD',
-        title: 'Social Opt-Out Hardware',
-        detail: 'Signal to strangers on flights that you are listening to deep, uninterrupted nothing.',
-        stat: '94% USELESS'
-      }
-    ]
-  },
-  '24k-paperclip': {
-    motionName: 'Continuous Wire Torsion',
-    bgKeyword: 'ARCHIVE',
-    theme: 'cream-to-dark',
-    heroFrom: { xPercent: 0, yPercent: 0, scale: 0.93, rotate: 15, borderRadius: '24px' },
-    beat1: { xPercent: -15, yPercent: 4, scale: 1.1, rotate: -18, borderRadius: '14px' },
-    beat2: { xPercent: 15, yPercent: -4, scale: 1.22, rotate: 16, borderRadius: '0px' },
-    beat3: { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, borderRadius: '0px' },
-    parallaxRingRotate: -175,
-    beats: [
-      {
-        eyebrow: '01 / CONTINUOUS 24K TUBE',
-        title: 'Too Heavy For Mail',
-        detail: 'Hand-bent oversize bullion wire too soft and extravagant for ordinary printer paper.',
-        stat: '24K GOLD FINISH'
-      },
-      {
-        eyebrow: '02 / VELVET EXHIBITION',
-        title: 'Archival Relief Layer',
-        detail: 'Detaches the sculpted gold loop away from its matte velvet framing slab.',
-        stat: '140 MM SPAN'
-      },
-      {
-        eyebrow: '03 / BUREAUCRATIC ART',
-        title: 'Clamps Thin Air',
-        detail: 'Elevates the humble stationery bend into an unapologetic desk totem.',
-        stat: '93% USELESS'
-      }
+      { eyebrow: b1[0], title: b1[1], detail: b1[2], stat: b1[3] },
+      { eyebrow: b2[0], title: b2[1], detail: b2[2], stat: b2[3] },
+      { eyebrow: b3[0], title: b3[1], detail: b3[2], stat: b3[3] }
     ]
   }
+}
+
+export const PRODUCT_SCROLL_PROFILES: Record<string, ProductScrollProfile> = {
+  ...CORE_PROFILES,
+  'full-wet-tyre': makeExtraProfile(
+    'Monsoon Tread Sweep',
+    'AQUAPLANE',
+    'dark-to-cream',
+    1,
+    ['01 / 0.00 KM/H GRIP', 'Static Motorsport Authority', 'Full-wet vulcanized rubber compound carved for 85L/s drainage inside a completely dry living room.', '0.00 KM/H'],
+    ['02 / CENTER-LOCK ALLOY', 'Forged Race Hub', 'Machined 8-spoke hub and anodized blue sidewall stripes framed around a non-spinning caliper rotor.', '18 INCH SPEC'],
+    ['03 / ZERO LAP TIME', 'Standing Glory', 'Brings paddock pit-lane gravity to parquet floors without a single horsepower.', '97% USELESS']
+  ),
+  'furry-wine-glass': makeExtraProfile(
+    'Shearling Goblet Tilt',
+    'POUR-RESIST',
+    'cream-to-dark',
+    -1,
+    ['01 / LONG-PILE WOOL', 'Unwashable Couture', 'Combed raw Ecru alpaca shearling wraps every millimeter of the delicate borosilicate bowl.', '0% MACHINE WASH'],
+    ['02 / 24K GILDED FOOT', 'Haute Stemware', 'Slender brass-plated foot balances opulent dining table presence with immediate regret.', '220 MM TALL'],
+    ['03 / ZERO WINE ALLOWED', 'Strictly Dry Viewing', 'Designed exclusively for admiring beside crisp linen napkins with empty glasses.', '96% USELESS']
+  ),
+  'useless-scissors': makeExtraProfile(
+    'Welded Pivot Macro',
+    'UNOPENED',
+    'cream-to-dark',
+    1,
+    ['01 / 0° PIVOT LOCK', 'Laser-Welded Seam', 'Micro-mirror stainless blades fused permanently shut so paper edges remain emotionally safe forever.', '0° ANGLE'],
+    ['02 / TRAVERTINE BED', 'Archival Presentation', 'Rests across a warm Roman travertine slab with a machined brass center pin.', '195 MM SPAN'],
+    ['03 / ZERO RIBBON CUTS', 'Scissors At Peace', 'Never dulls because it physically declines the opportunity to close or cut.', '97% USELESS']
+  ),
+  'the-pitwall-wheel': makeExtraProfile(
+    'Butterfly Carbon Gyro',
+    'TELEMETRY',
+    'dark-to-cream',
+    -1,
+    ['01 / 0:00.000 OLED', 'Live Zero-Telemetry', 'High-contrast dash screen displays constant perfection while 5 shift LEDs contemplate neutrality.', '0.000 DELTA'],
+    ['02 / ROTARY ENCODERS', 'Click Without Drive', 'Tactile anodized rotary dials twist cleanly with zero CAN-bus signal attached.', '2×2 CARBON'],
+    ['03 / QUICK RELEASE', 'Detached Steering', 'Turn left or right during Zoom meetings without altering trajectory anywhere.', '96% USELESS']
+  ),
+  'zero-lap-helmet': makeExtraProfile(
+    'Aero Shell Orbit',
+    'OPAQUE',
+    'dark-to-cream',
+    1,
+    ['01 / 0% VISOR VLT', 'Total Optical Serenity', 'Deep cobalt mirror visor fused across raw twill carbon protects you cleanly from external reality.', '0% VLT'],
+    ['02 / ACID LIME WING', 'Zero-Lap Aero', 'Rear gurney spoiler engineered purely for stationary shelf turbulence under recessed gallery spotlights.', 'WIND FREE'],
+    ['03 / 0 KM/H HOMOLOGATED', 'Lounge Safety', 'Feels reassuringly championship-spec while parked beside paperbacks.', '95% USELESS']
+  ),
+  'participation-trophy-2': makeExtraProfile(
+    'Zero-Place Pedestal Lift',
+    '0TH PLACE',
+    'cream-to-dark',
+    -1,
+    ['01 / SOLID 24K BOWL', 'Turned Metal Chalice', 'Mirror-polished lathe-spun gold cup celebrates finishing nowhere in particular with total pomp.', '0TH PLACE'],
+    ['02 / BASALT PLINTH', 'Engraved Honor', 'Stepped dark volcanic pedestal bears the engraved 0TH PLACE brass trophy plaque.', '1.9 KG HEFT'],
+    ['03 / SWEPT EARS', 'Uncontested Win', 'No marathon, no ranking, and zero sweat required for immediate shelf elevation.', '94% USELESS']
+  ),
+  'premium-air': makeExtraProfile(
+    'Octagonal Crystal Refraction',
+    '0.00 BAR',
+    'dark-to-cream',
+    1,
+    ['01 / OCTAGONAL CRYSTAL', 'Faceted Vacuum Seal', 'Heavy double-walled lead-crystal bottle refracts ambient air as if pressurized atmosphere inside were scarce.', '0.00 BAR'],
+    ['02 / MACHINED COLLAR', 'Micro Pressure Gauge', 'Engraved brushed-chrome neck ring and analog dial confirm steady zero-bar equilibrium.', '100% AIR'],
+    ['03 / FACETED STOPPER', 'Archival Decanter', 'Uncork cautiously during urgent deadlines to release nothing whatsoever.', '99% USELESS']
+  ),
+  'the-invisible-umbrella': makeExtraProfile(
+    'Geodesic Rib Suspension',
+    'UNCOVERED',
+    'dark-to-cream',
+    -1,
+    ['01 / 8 ANODIZED RIBS', 'Zero Canopy Area', 'Bare aerospace spring spokes trace a delicate dome geometry that invites every raindrop inside.', '0.00% DRY'],
+    ['02 / J-HOOK HANDLE', 'Museum Promenade', 'Weighted matte anodized handle balances effortlessly during sunny gallery strolls.', '210 GRAMS'],
+    ['03 / CRYSTAL CATCHLIGHT', 'Rain Appreciation', 'Transforms sudden downpours into performance architecture.', '98% USELESS']
+  ),
+  'golden-ice': makeExtraProfile(
+    'Bullion Cube Orbit',
+    '24K CHILL',
+    'cream-to-dark',
+    1,
+    ['01 / NEVER MELTS', '0% Thermal Dilution', 'Solid brushed 24-karat gold cubes sit motionless in glassware without diluting flavor or temperature.', '0° MELT'],
+    ['02 / HONED BASALT DISK', 'Rocks Staging', 'Resting disk elevates bullion ice like tiny neoclassical monuments on bar carts.', '290G PER CUBE'],
+    ['03 / CLINK AUTHORITY', 'Precious Chill', 'More heavy metallic theater than refrigeration science ever imagined.', '95% USELESS']
+  ),
+  'the-neverbook': makeExtraProfile(
+    'Sealed Monoblock Tilt',
+    'UNREAD',
+    'dark-to-cream',
+    -1,
+    ['01 / ZERO OPENING', 'Solid Sealed Core', 'Charcoal book-cloth casing bound permanently by an Acid Lime rigid spine with zero hinged leaves.', '0 PAGES'],
+    ['02 / GOLD LEAF STAMP', 'Archive Cover', 'Stamped minimalist typography proclaims complete literary non-availability on coffee tables.', 'MONOBLOCK'],
+    ['03 / ZERO GUILT', 'Never Unfinished', 'Cannot be judged for stopping at chapter one because page one does not exist.', '96% USELESS']
+  ),
+  'nothing-box': makeExtraProfile(
+    'Lifted Lid Containment',
+    'EMPTY',
+    'dark-to-cream',
+    1,
+    ['01 / BASALT VAULT', 'Hermetic Vacancy', 'Dense honed stone walls protect strictly zero objects inside an acoustic-damped interior cavity.', '100% SPACE'],
+    ['02 / LIME ARCHIVE SEAL', 'Museum Labeling', 'Contrast nameplate certifies audited internal emptiness ready for immediate shelf display.', '1.4 KG STONE'],
+    ['03 / FLOATING LID', 'Contained Serenity', 'Open anytime to double-check that nothing remains undisturbed.', '99% USELESS']
+  ),
+  'the-pet-rock': makeExtraProfile(
+    'Mineral Specimen Orbit',
+    'STILLNESS',
+    'cream-to-dark',
+    -1,
+    ['01 / VOLCANIC BOULDER', 'Pitted Basalt Companion', 'Selected raw basalt stone requiring zero walks, zero kibble, and zero veterinary insurance.', '0 CALORIES'],
+    ['02 / SADDLE LEATHER NEST', 'Tailored Bedding', 'Hand-stitched chestnut cushion over travertine gives geological inertia five-star lodging.', '24/7 CALM'],
+    ['03 / ZERO BARKING', 'Quiet Loyalty', 'Stays in exact position across decades without shedding.', '98% USELESS']
+  ),
+  'silent-vinyl': makeExtraProfile(
+    'Grooveless Platter Spin',
+    'NO TRACKS',
+    'dark-to-cream',
+    1,
+    ['01 / MIRROR 180G DISC', '0.00 BPM Pressing', 'Optical polycarbonate vinyl completely free of modulations plays pure room ambiance at 33⅓ RPM.', '0 TRACKS'],
+    ['02 / BRASS STABILIZER', 'Machined Puck', 'Turns gently at center spindle to anchor absolute acoustic peace on brushed aluminum decks.', '450G PUCK'],
+    ['03 / SIDE A & B SILENCE', 'Double Album Quiet', 'Flip cleanly after 22 minutes of uninterrupted stillness.', '97% USELESS']
+  ),
+  'crystal-anvil': makeExtraProfile(
+    'Lead-Crystal Forge Refraction',
+    'FRAGILE',
+    'dark-to-cream',
+    -1,
+    ['01 / BOROSILICATE HORN', 'Zero-Strike Forge', 'Diamond-polished optical anvil shape celebrates heavy blacksmith geometry in shatterable crystal.', '0 STRIKES'],
+    ['02 / HIGH-IOR FACETS', 'Light Trap', 'Sharp bevels bounce studio illumination cleanly through solid clear stepped horn and heel.', '1.62 IOR'],
+    ['03 / STRICTLY DECOR', 'Hammer Prohibited', 'Built to fracture majestically if anyone confuses minimalism for metallurgy.', '98% USELESS']
+  ),
+  'unwired-headphones': makeExtraProfile(
+    'Driverless Arch Orbit',
+    'UNPAIRED',
+    'dark-to-cream',
+    1,
+    ['01 / ZERO DRIVERS', 'Acoustic Vacuum Cans', 'CNC aluminum shells stuffed with silent lambskin foam insulate you from Slack calls and playlists alike.', '0.00 HZ'],
+    ['02 / ACID LIME RINGS', 'Broadcast Signaling', 'High-visibility earcup bezels signal deep imaginary focus from across every studio desk.', 'NO BT SYNC'],
+    ['03 / INFINITE BATTERY', 'Zero Charging Needed', 'Never whispers low-battery chimes in the middle of quiet contemplation.', '96% USELESS']
+  ),
+  '24k-paperclip': makeExtraProfile(
+    'Soft Gold Loop Float',
+    'YIELD-1',
+    'cream-to-dark',
+    -1,
+    ['01 / 140MM GOLD WIRE', 'Zero Spring Force', 'Pure 24K conceptual bullion bent into trombone geometry yields instantly if asked to hold a single sheet.', '0 SHEETS'],
+    ['02 / WALNUT REST DECK', 'Gallery Desk Mount', 'Rests angled atop oiled American walnut grain for luminous morning desk contrast.', '24K GOLD'],
+    ['03 / SOFT LUXURY', 'Strictly Ceremonial', 'Reminds urgent tax folders who truly governs office taste.', '96% USELESS']
+  ),
+  'aero-spoiler-bookend': makeExtraProfile(
+    'Swan-Neck Aero Sweep',
+    'ZERO LIFT',
+    'dark-to-cream',
+    1,
+    ['01 / 2×2 CARBON FOIL', 'Stationary DRS Plane', 'Autoclave twill carbon mainplane and upper flap generate exact 0.00 N downforce beside untouched novels.', '0.00 N LIFT'],
+    ['02 / ACID ENDPLATES', 'Pit-Lane Geometry', 'Laser-trimmed #B6F33A strakes slice straight through stale air-conditioned office air.', 'LOCKED DRS'],
+    ['03 / SWAN-NECK PYLONS', 'Travertine Anchor', 'Bead-blasted aluminum uprights bolt Formula poise straight onto travertine.', '97% USELESS']
+  ),
+  'inkless-fountain-pen': makeExtraProfile(
+    'Unsplit Nib Ceremony',
+    'UNWRITTEN',
+    'cream-to-dark',
+    -1,
+    ['01 / SOLID 24K NIB', 'Zero Ink Slit', 'Classically sculpted obsidian resin barrel culminates in an unsplit gold nib incapable of blotting.', '0.00 ML INK'],
+    ['02 / DRY CRYSTAL WELL', 'Ambient Dipping', 'Machined lead-crystal inkwell rests dry beside contracts you will never technically sign.', 'OPTICAL WELL'],
+    ['03 / EXECUTIVE GESTURE', 'Endless Drafts', 'Wave thoughtfully above ivory stationery with zero stain liability forever.', '96% USELESS']
+  )
 }
 
 export function getScrollProfile(slug: string): ProductScrollProfile {

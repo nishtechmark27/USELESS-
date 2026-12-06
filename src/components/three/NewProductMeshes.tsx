@@ -8,7 +8,6 @@ import {
   getBookLinenPBR,
   getCarbonTwillPBR,
   getEngravedScissorsTexture,
-  getKilnBrickPBR,
   getPitwallScreenTexture,
   getPressureGaugeTexture,
   getTravertinePBR,
@@ -18,7 +17,7 @@ import {
   getWalnutWoodPBR,
   getWetSidewallPBR,
   getWetTreadPBR
-} from './ProceduralTextures'
+} from './PBRTextures'
 
 export interface NewMeshProps {
   explode?: number
@@ -529,14 +528,20 @@ export const PitwallWheelMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
 
       <group position={[0, -0.26, 0.11 + explode * 0.5]}>
         {dialXs.map((x, idx) => (
-          <mesh key={idx} position={[x, 0, 0]} rotation={[Math.PI / 2, 0, idx * 0.7]} castShadow>
-            <cylinderGeometry args={[0.12, 0.13, 0.09, 16]} />
-            <meshStandardMaterial
-              color={idx === 0 ? '#1D6FE8' : idx === 1 ? '#B6F33A' : '#FF5B37'}
-              metalness={0.82}
-              roughness={0.22}
-            />
-          </mesh>
+          <group key={idx} position={[x, 0, 0]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+              <cylinderGeometry args={[0.12, 0.13, 0.09, 20]} />
+              <meshStandardMaterial
+                color={idx === 0 ? '#1D6FE8' : idx === 1 ? '#B6F33A' : '#FF5B37'}
+                metalness={0.82}
+                roughness={0.22}
+              />
+            </mesh>
+            <mesh position={[0, 0, 0.05]}>
+              <cylinderGeometry args={[0.075, 0.075, 0.02, 18]} />
+              <meshStandardMaterial color="#18191D" metalness={0.75} roughness={0.3} />
+            </mesh>
+          </group>
         ))}
       </group>
 
@@ -644,11 +649,11 @@ export const ParticipationTrophyMesh: React.FC<NewMeshProps> = ({ explode = 0 })
       {[-1, 1].map((side) => (
         <mesh
           key={side}
-          position={[side * (0.66 + explode * 0.32), 1.56 + explode * 0.42, 0]}
-          rotation={[0, 0, side * 0.22]}
+          position={[side * (0.48 + explode * 0.32), 1.54 + explode * 0.42, 0]}
+          rotation={[0, side > 0 ? 0 : Math.PI, -Math.PI * 0.55]}
           castShadow
         >
-          <torusGeometry args={[0.26, 0.045, 16, 36, Math.PI * 1.15]} />
+          <torusGeometry args={[0.29, 0.042, 16, 36, Math.PI * 1.1]} />
           <meshStandardMaterial color="#E5C572" metalness={0.96} roughness={0.15} />
         </mesh>
       ))}
@@ -717,9 +722,9 @@ export const PremiumAirMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
   const { bodyEdges, capGeo, capEdges } = useMemo(() => {
     const cGeo = new THREE.CylinderGeometry(0.35, 0.28, 0.44, 8)
     return {
-      bodyEdges: new THREE.EdgesGeometry(outerFlaconGeo, 14),
+      bodyEdges: new THREE.EdgesGeometry(outerFlaconGeo, 34),
       capGeo: cGeo,
-      capEdges: new THREE.EdgesGeometry(cGeo, 14)
+      capEdges: new THREE.EdgesGeometry(cGeo, 34)
     }
   }, [outerFlaconGeo])
 
@@ -1029,43 +1034,66 @@ export const NothingBoxMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 24. THE PET ROCK™ — High-detail pitted basalt boulder on leather + stone   */
+/* 24. THE PET ROCK™ — Sculpted pitted basalt boulder + brass collar on bed   */
 /* -------------------------------------------------------------------------- */
 export const PetRockMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
-  const stonePBR = useMemo(() => getKilnBrickPBR(), [])
+  const stonePBR = useMemo(() => getBasaltPBR(), [])
   const travPBR = useMemo(() => getTravertinePBR(), [])
+
+  const boulderGeo = useMemo(() => {
+    const geo = new THREE.IcosahedronGeometry(0.86, 3)
+    const pos = geo.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i)
+      const vy = pos.getY(i)
+      const vz = pos.getZ(i)
+      const n =
+        1 +
+        Math.sin(vx * 3.1 + vy * 2.4) * 0.09 +
+        Math.cos(vz * 3.7 - vx * 1.9) * 0.07
+      pos.setXYZ(i, vx * n * 1.14, vy * n * 0.82, vz * n * 0.96)
+    }
+    geo.computeVertexNormals()
+    return geo
+  }, [])
 
   return (
     <group>
       <mesh
-        position={[0, 0.12 + explode * 0.42, 0]}
-        scale={[1.18, 0.84, 0.96]}
-        rotation={[0.25, 0.65, 0.12]}
+        geometry={boulderGeo}
+        position={[0, 0.08 + explode * 0.42, 0]}
+        rotation={[0.16, 0.55, 0.08]}
         castShadow
         receiveShadow
       >
-        <dodecahedronGeometry args={[0.88, 2]} />
         <meshStandardMaterial
           map={stonePBR.map}
           normalMap={stonePBR.normalMap}
-          normalScale={new THREE.Vector2(2.0, 2.0)}
+          normalScale={new THREE.Vector2(2.6, 2.6)}
           roughnessMap={stonePBR.roughnessMap}
-          color="#6A6760"
-          roughness={0.92}
-          metalness={0.04}
+          color="#76736C"
+          roughness={0.86}
+          metalness={0.05}
         />
       </mesh>
 
-      <mesh position={[0, -0.62 - explode * 0.14, 0]} receiveShadow>
-        <cylinderGeometry args={[1.05, 1.12, 0.14, 36]} />
-        <meshStandardMaterial color="#4A2F20" roughness={0.78} />
+      {/* Engraved Brass Identification Collar Plaque */}
+      <mesh position={[0, -0.02 + explode * 0.44, 0.8]} rotation={[0.1, 0, 0]} castShadow>
+        <boxGeometry args={[0.42, 0.16, 0.04]} />
+        <meshStandardMaterial color="#DFB858" metalness={0.94} roughness={0.2} />
+      </mesh>
+
+      {/* Chestnut Saddle Leather Nest */}
+      <mesh position={[0, -0.6 - explode * 0.14, 0]} receiveShadow>
+        <cylinderGeometry args={[1.04, 1.12, 0.16, 40]} />
+        <meshStandardMaterial color="#583623" roughness={0.76} />
       </mesh>
 
       <RoundedBox
         args={[2.35, 0.24, 1.65]}
         radius={0.03}
         smoothness={3}
-        position={[0, -0.84 - explode * 0.44, 0]}
+        position={[0, -0.82 - explode * 0.44, 0]}
         receiveShadow
       >
         <meshStandardMaterial
@@ -1084,7 +1112,7 @@ export const PetRockMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
 export const SilentVinylMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
   const discRef = useRef<THREE.Group>(null)
   const vinylTex = useMemo(() => getVinylGrooveTexture(), [])
-  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#D5D8DD'), [])
+  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#B8BCC4'), [])
 
   useFrame((_, delta) => {
     if (discRef.current) {
@@ -1099,16 +1127,17 @@ export const SilentVinylMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
           <cylinderGeometry args={[1.28, 1.28, 0.045, 64]} />
           <meshPhysicalMaterial
             map={vinylTex}
-            color="#0B0B0D"
-            roughness={0.14}
-            metalness={0.35}
-            clearcoat={1}
-            clearcoatRoughness={0.04}
+            color="#101114"
+            roughness={0.22}
+            metalness={0.28}
+            clearcoat={0.75}
+            clearcoatRoughness={0.14}
+            envMapIntensity={1.25}
           />
         </mesh>
         <mesh position={[0, 0.025, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.42, 40]} />
-          <meshStandardMaterial map={vinylTex} roughness={0.4} />
+          <meshStandardMaterial map={vinylTex} roughness={0.55} />
         </mesh>
       </group>
 
@@ -1123,8 +1152,10 @@ export const SilentVinylMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
           map={metalPBR.map}
           normalMap={metalPBR.normalMap}
           roughnessMap={metalPBR.roughnessMap}
-          metalness={0.88}
-          roughness={0.28}
+          color="#9DA2AB"
+          metalness={0.86}
+          roughness={0.34}
+          envMapIntensity={1.3}
         />
       </mesh>
     </group>
@@ -1135,65 +1166,78 @@ export const SilentVinylMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
 /* 26. CRYSTAL™ ANVIL — Full refractive lead-crystal blacksmith anvil         */
 /* -------------------------------------------------------------------------- */
 export const CrystalAnvilMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
+  const { crownGeo, crownEdges } = useMemo(() => {
+    // Seamless monolithic blacksmith silhouette with clean tapered horn & facet edge highlights
+    const s = new THREE.Shape()
+    s.moveTo(-0.82, 0.22)
+    s.lineTo(0.45, 0.22)
+    s.lineTo(1.22, 0.08)
+    s.lineTo(0.42, -0.16)
+    s.lineTo(-0.78, -0.16)
+    s.lineTo(-0.82, 0.22)
+    s.closePath()
+    const g = new THREE.ExtrudeGeometry(s, {
+      depth: 0.66,
+      bevelEnabled: true,
+      bevelThickness: 0.035,
+      bevelSize: 0.03,
+      bevelSegments: 2
+    })
+    g.center()
+    return {
+      crownGeo: g,
+      crownEdges: new THREE.EdgesGeometry(g, 24)
+    }
+  }, [])
+
   return (
-    <group position={[0, -0.12, 0]}>
-      <group position={[0, 0.16 + explode * 0.32, 0]}>
-        <RoundedBox args={[1.65, 0.42, 0.72]} radius={0.04} smoothness={3} castShadow>
+    <group position={[0, -0.1, 0]}>
+      <group position={[0.08, 0.18 + explode * 0.32, 0]}>
+        <mesh geometry={crownGeo} castShadow>
           <meshPhysicalMaterial
             color="#E8F6FF"
             transparent
-            opacity={0.34}
+            opacity={0.36}
             roughness={0.03}
-            metalness={0.12}
-            ior={1.62}
-            clearcoat={1}
-            envMapIntensity={2.8}
-            depthWrite={false}
-          />
-        </RoundedBox>
-        <mesh position={[1.15, 0.04, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
-          <coneGeometry args={[0.25, 0.85, 24]} />
-          <meshPhysicalMaterial
-            color="#E8F6FF"
-            transparent
-            opacity={0.34}
-            roughness={0.03}
-            metalness={0.12}
-            ior={1.62}
+            metalness={0.14}
+            ior={1.64}
             clearcoat={1}
             envMapIntensity={2.8}
             depthWrite={false}
           />
         </mesh>
+        <lineSegments geometry={crownEdges}>
+          <lineBasicMaterial color="#FFFFFF" transparent opacity={0.45} />
+        </lineSegments>
       </group>
 
-      <mesh position={[-0.1, -0.22, 0]} castShadow>
-        <boxGeometry args={[0.92, 0.38, 0.46]} />
+      <mesh position={[-0.14, -0.2, 0]} castShadow>
+        <boxGeometry args={[0.88, 0.36, 0.44]} />
         <meshPhysicalMaterial
           color="#E9F4FF"
           transparent
-          opacity={0.32}
-          roughness={0.05}
-          metalness={0.1}
+          opacity={0.34}
+          roughness={0.04}
+          metalness={0.12}
           ior={1.58}
-          envMapIntensity={2.5}
+          envMapIntensity={2.6}
           depthWrite={false}
         />
       </mesh>
 
       <RoundedBox
-        args={[1.72, 0.24, 0.94]}
+        args={[1.68, 0.24, 0.92]}
         radius={0.04}
         smoothness={3}
-        position={[0, -0.52 - explode * 0.35, 0]}
+        position={[-0.04, -0.5 - explode * 0.35, 0]}
       >
         <meshPhysicalMaterial
           color="#F7FBFF"
           transparent
-          opacity={0.38}
-          roughness={0.06}
+          opacity={0.4}
+          roughness={0.05}
           ior={1.55}
-          envMapIntensity={2.4}
+          envMapIntensity={2.5}
           depthWrite={false}
         />
       </RoundedBox>
@@ -1287,6 +1331,172 @@ export const Paperclip24kMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
           normalMap={walnutPBR.normalMap}
           roughness={0.48}
         />
+      </RoundedBox>
+    </group>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* 29. AERO™ SPOILER BOOKEND — Autoclave carbon rear wing + swan-neck pylons   */
+/* -------------------------------------------------------------------------- */
+export const AeroSpoilerBookendMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
+  const carbonPBR = useMemo(() => getCarbonTwillPBR(), [])
+  const stonePBR = useMemo(() => getTravertinePBR(), [])
+  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#A5ABB5'), [])
+
+  const wingFoilGeo = useMemo(() => {
+    const s = new THREE.Shape()
+    s.moveTo(-0.34, 0.04)
+    s.quadraticCurveTo(0.0, -0.08, 0.36, 0.12)
+    s.quadraticCurveTo(0.02, 0.05, -0.34, 0.04)
+    s.closePath()
+    const g = new THREE.ExtrudeGeometry(s, {
+      depth: 2.32,
+      bevelEnabled: true,
+      bevelThickness: 0.014,
+      bevelSize: 0.012,
+      bevelSegments: 2
+    })
+    g.rotateY(Math.PI / 2)
+    g.center()
+    return g
+  }, [])
+
+  return (
+    <group rotation={[0.08, -0.36, 0]}>
+      {/* Main Carbon Foil & Upper DRS Flap */}
+      <group position={[0, 0.38 + explode * 0.42, 0]}>
+        <mesh geometry={wingFoilGeo} castShadow receiveShadow>
+          <meshPhysicalMaterial
+            map={carbonPBR.map}
+            normalMap={carbonPBR.normalMap}
+            roughnessMap={carbonPBR.roughnessMap}
+            roughness={0.28}
+            metalness={0.35}
+            clearcoat={0.95}
+          />
+        </mesh>
+        <mesh geometry={wingFoilGeo} position={[0, 0.22 + explode * 0.18, 0.2]} rotation={[0.38, 0, 0]} scale={[0.98, 0.72, 0.65]} castShadow>
+          <meshPhysicalMaterial
+            map={carbonPBR.map}
+            normalMap={carbonPBR.normalMap}
+            roughness={0.28}
+            metalness={0.35}
+            clearcoat={0.95}
+          />
+        </mesh>
+
+        {/* Twin Endplates with Acid Lime Strake Strip */}
+        {[-1.2, 1.2].map((x, idx) => (
+          <group key={idx} position={[x + Math.sign(x) * explode * 0.3, 0.06, 0.04]}>
+            <RoundedBox args={[0.06, 0.74, 0.88]} radius={0.02} smoothness={2} castShadow>
+              <meshStandardMaterial color="#1C1E23" roughness={0.45} metalness={0.35} />
+            </RoundedBox>
+            <mesh position={[Math.sign(x) * 0.032, 0, 0]}>
+              <boxGeometry args={[0.012, 0.66, 0.055]} />
+              <meshBasicMaterial color="#B6F33A" />
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* Dual Machined Aluminum Swan-Neck Pylons */}
+      {[-0.44, 0.44].map((x, idx) => (
+        <RoundedBox
+          key={idx}
+          args={[0.085, 0.86, 0.22]}
+          radius={0.02}
+          position={[x, -0.14 + explode * 0.12, -0.02]}
+          castShadow
+        >
+          <meshStandardMaterial
+            map={metalPBR.map}
+            normalMap={metalPBR.normalMap}
+            roughnessMap={metalPBR.roughnessMap}
+            metalness={0.88}
+            roughness={0.24}
+          />
+        </RoundedBox>
+      ))}
+
+      {/* Honed Roman Travertine Base */}
+      <RoundedBox
+        args={[2.4, 0.26, 1.38]}
+        radius={0.025}
+        smoothness={3}
+        position={[0, -0.7 - explode * 0.34, 0]}
+        receiveShadow
+      >
+        <meshStandardMaterial map={stonePBR.map} normalMap={stonePBR.normalMap} roughness={0.8} />
+      </RoundedBox>
+    </group>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* 30. INKLESS™ FOUNTAIN PEN — Unsplit 24K gold nib + dry crystal inkwell     */
+/* -------------------------------------------------------------------------- */
+export const InklessFountainPenMesh: React.FC<NewMeshProps> = ({ explode = 0 }) => {
+  const stonePBR = useMemo(() => getTravertinePBR(), [])
+  const brassPBR = useMemo(() => getAnisotropicMetalPBR('#DFB858'), [])
+
+  return (
+    <group rotation={[0.14, -0.32, 0]}>
+      {/* Classical Cigar Barrel Resting Angled Atop Dry Inkwell */}
+      <group position={[0.06, 0.26 + explode * 0.42, 0.04]} rotation={[0.1, 0.18, -0.46]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.115, 0.1, 1.56, 36]} />
+          <meshPhysicalMaterial color="#16171A" roughness={0.12} metalness={0.22} clearcoat={1} />
+        </mesh>
+        <mesh position={[0, 0.78, 0]} castShadow>
+          <sphereGeometry args={[0.115, 24, 24]} />
+          <meshPhysicalMaterial color="#16171A" roughness={0.12} clearcoat={1} />
+        </mesh>
+        {/* Champagne Gold Center Trim Ring & Pocket Clip */}
+        <mesh position={[0, 0.22, 0]} castShadow>
+          <cylinderGeometry args={[0.122, 0.122, 0.075, 36]} />
+          <meshStandardMaterial map={brassPBR.map} normalMap={brassPBR.normalMap} color="#DFB858" metalness={0.96} roughness={0.18} />
+        </mesh>
+        <mesh position={[0.125, 0.48, 0]} castShadow>
+          <boxGeometry args={[0.025, 0.56, 0.045]} />
+          <meshStandardMaterial color="#DFB858" metalness={0.96} roughness={0.18} />
+        </mesh>
+        {/* Solid Unsplit 24K Gold Nib Cone */}
+        <mesh position={[0, -0.94, 0]} rotation={[Math.PI, 0, 0]} castShadow>
+          <coneGeometry args={[0.098, 0.34, 24]} />
+          <meshStandardMaterial color="#DFB858" metalness={0.98} roughness={0.12} />
+        </mesh>
+      </group>
+
+      {/* Dry Optical Lead-Crystal Inkwell Rest */}
+      <group position={[0, -0.36 - explode * 0.12, 0]}>
+        <RoundedBox args={[1.38, 0.52, 1.12]} radius={0.06} smoothness={3} castShadow>
+          <meshPhysicalMaterial
+            color="#EAF6FF"
+            transparent
+            opacity={0.34}
+            ior={1.6}
+            roughness={0.04}
+            clearcoat={1}
+            envMapIntensity={2.6}
+            depthWrite={false}
+          />
+        </RoundedBox>
+        <mesh position={[0, 0.27, 0]} castShadow>
+          <cylinderGeometry args={[0.26, 0.26, 0.08, 32]} />
+          <meshStandardMaterial color="#DFB858" metalness={0.94} roughness={0.2} />
+        </mesh>
+      </group>
+
+      {/* Honed Travertine Base */}
+      <RoundedBox
+        args={[2.35, 0.24, 1.65]}
+        radius={0.025}
+        smoothness={3}
+        position={[0, -0.78 - explode * 0.34, 0]}
+        receiveShadow
+      >
+        <meshStandardMaterial map={stonePBR.map} normalMap={stonePBR.normalMap} roughness={0.8} />
       </RoundedBox>
     </group>
   )

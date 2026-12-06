@@ -11,13 +11,15 @@ import {
   getTravertinePBR,
   getTypographicLabelTexture,
   getWalnutWoodPBR
-} from './ProceduralTextures'
+} from './PBRTextures'
 import {
+  AeroSpoilerBookendMesh,
   AtelierInvisibleUmbrellaMesh,
   CrystalAnvilMesh,
   FullWetTyreMesh,
   FurryWineGlassMesh,
   GoldenIceMesh,
+  InklessFountainPenMesh,
   NeverbookMesh,
   NothingBoxMesh,
   Paperclip24kMesh,
@@ -87,63 +89,78 @@ const PremiumBrickMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 const InvisibleWaterMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const stonePBR = useMemo(() => getTravertinePBR(), [])
   const carafeGeo = useMemo(() => {
-    const pts = [
-      new THREE.Vector2(0.0, -1.1),
-      new THREE.Vector2(0.56, -1.1),
-      new THREE.Vector2(0.78, -0.82),
-      new THREE.Vector2(0.84, -0.25),
-      new THREE.Vector2(0.56, 0.35),
+    // Smooth spline profile eliminates polygonal flat chords on the borosilicate belly
+    const outerCurve = new THREE.SplineCurve([
+      new THREE.Vector2(0.0, -1.08),
+      new THREE.Vector2(0.56, -1.08),
+      new THREE.Vector2(0.81, -0.78),
+      new THREE.Vector2(0.84, -0.22),
+      new THREE.Vector2(0.54, 0.38),
       new THREE.Vector2(0.28, 0.78),
-      new THREE.Vector2(0.28, 1.08),
-      new THREE.Vector2(0.35, 1.15),
-      new THREE.Vector2(0.31, 1.17),
-      new THREE.Vector2(0.23, 1.08),
+      new THREE.Vector2(0.27, 1.08),
+      new THREE.Vector2(0.35, 1.15)
+    ])
+    const outerPts = outerCurve.getPoints(34)
+    const innerPts = [
+      new THREE.Vector2(0.3, 1.17),
+      new THREE.Vector2(0.22, 1.07),
       new THREE.Vector2(0.23, 0.78),
-      new THREE.Vector2(0.72, -0.25),
-      new THREE.Vector2(0.68, -0.82),
+      new THREE.Vector2(0.72, -0.22),
+      new THREE.Vector2(0.68, -0.8),
       new THREE.Vector2(0.0, -0.92)
     ]
-    return new THREE.LatheGeometry(pts, 56)
+    return new THREE.LatheGeometry([...outerPts, ...innerPts], 64)
   }, [])
 
   return (
     <group>
-      <mesh geometry={carafeGeo} position={[0, 0.06, 0]} castShadow>
+      <mesh geometry={carafeGeo} position={[0, -0.02, 0]} castShadow>
         <meshPhysicalMaterial
           color="#EAF6FF"
           transparent
           opacity={0.28}
           ior={1.54}
-          roughness={0.03}
-          metalness={0.12}
+          roughness={0.025}
+          metalness={0.14}
           clearcoat={1}
           clearcoatRoughness={0.02}
           reflectivity={1}
-          envMapIntensity={2.6}
+          envMapIntensity={2.8}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Tapered Ground-Glass Stopper (matches invisible-water.svg) */}
-      <group position={[0, 1.3 + explode * 0.68, 0]}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.25, 0.19, 0.34, 40]} />
+      {/* Seated Ground-Glass Tapered Stopper extending cleanly into the neck */}
+      <group position={[0, 1.14 + explode * 0.68, 0]}>
+        <mesh position={[0, -0.08, 0]} castShadow>
+          <cylinderGeometry args={[0.24, 0.17, 0.36, 40]} />
           <meshPhysicalMaterial
-            color="#F2F7FA"
+            color="#F4F9FC"
             transparent
-            opacity={0.48}
+            opacity={0.5}
             roughness={0.14}
-            ior={1.5}
-            envMapIntensity={2.2}
+            ior={1.52}
+            envMapIntensity={2.3}
+          />
+        </mesh>
+        <mesh position={[0, 0.14, 0]} castShadow>
+          <cylinderGeometry args={[0.27, 0.25, 0.12, 40]} />
+          <meshPhysicalMaterial
+            color="#EAF6FF"
+            transparent
+            opacity={0.44}
+            roughness={0.06}
+            ior={1.54}
+            envMapIntensity={2.5}
           />
         </mesh>
       </group>
 
-      {/* Travertine Plinth */}
+      {/* Flush Travertine Plinth (zero bottom carafe clipping) */}
       <RoundedBox
         args={[2.35, 0.24, 1.75]}
-        radius={0.02}
-        position={[0, -1.18 - explode * 0.32, 0]}
+        radius={0.025}
+        position={[0, -1.24 - explode * 0.32, 0]}
         receiveShadow
       >
         <meshStandardMaterial
@@ -156,30 +173,31 @@ const InvisibleWaterMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 03. LUXURY AIR BOX — Pure brushed obsidian mitered cube + razor green perimeter glow */
+/* 03. LUXURY AIR BOX — Brushed gunmetal mitered cube + crisp Acid Lime optical rim */
 const LuxuryAirBoxMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
-  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#3A3D42'), [])
-  const rimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.66, 1.66, 1.66)), [])
+  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#686E78'), [])
+  const rimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.72, 1.72, 1.72)), [])
+  const outerRimEdgesGeo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(1.94, 1.94, 1.94)), [])
   const sep = explode * 0.56
 
   const struts: [number, number, number, number, number, number][] = [
-    [-0.88, 0, -0.88, 0.11, 1.87, 0.11],
-    [0.88, 0, -0.88, 0.11, 1.87, 0.11],
-    [-0.88, 0, 0.88, 0.11, 1.87, 0.11],
-    [0.88, 0, 0.88, 0.11, 1.87, 0.11],
-    [0, 0.88, -0.88, 1.87, 0.11, 0.11],
-    [0, 0.88, 0.88, 1.87, 0.11, 0.11],
-    [0, -0.88, -0.88, 1.87, 0.11, 0.11],
-    [0, -0.88, 0.88, 1.87, 0.11, 0.11],
-    [-0.88, 0.88, 0, 0.11, 0.11, 1.87],
-    [0.88, 0.88, 0, 0.11, 0.11, 1.87],
-    [-0.88, -0.88, 0, 0.11, 0.11, 1.87],
-    [0.88, -0.88, 0, 0.11, 0.11, 1.87]
+    [-0.88, 0, -0.88, 0.095, 1.86, 0.095],
+    [0.88, 0, -0.88, 0.095, 1.86, 0.095],
+    [-0.88, 0, 0.88, 0.095, 1.86, 0.095],
+    [0.88, 0, 0.88, 0.095, 1.86, 0.095],
+    [0, 0.88, -0.88, 1.86, 0.095, 0.095],
+    [0, 0.88, 0.88, 1.86, 0.095, 0.095],
+    [0, -0.88, -0.88, 1.86, 0.095, 0.095],
+    [0, -0.88, 0.88, 1.86, 0.095, 0.095],
+    [-0.88, 0.88, 0, 0.095, 0.095, 1.86],
+    [0.88, 0.88, 0, 0.095, 0.095, 1.86],
+    [-0.88, -0.88, 0, 0.095, 0.095, 1.86],
+    [0.88, -0.88, 0, 0.095, 0.095, 1.86]
   ]
 
   return (
     <group rotation={[0.08, 0.78, 0]}>
-      {/* Brushed Dark Anodized Aluminum Miter Struts */}
+      {/* Brushed Gunmetal Anodized Aluminum Frame Struts */}
       {struts.map(([x, y, z, w, h, d], idx) => (
         <mesh key={idx} position={[x, y, z]} castShadow receiveShadow>
           <boxGeometry args={[w, h, d]} />
@@ -187,17 +205,20 @@ const LuxuryAirBoxMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
             map={metalPBR.map}
             normalMap={metalPBR.normalMap}
             roughnessMap={metalPBR.roughnessMap}
-            color="#36393F"
-            metalness={0.92}
+            color="#6A707B"
+            metalness={0.82}
             roughness={0.22}
-            envMapIntensity={2.0}
+            envMapIntensity={2.4}
           />
         </mesh>
       ))}
 
-      {/* Razor-Thin Internal Acid Lime Optical Rim Highlight (Clean EdgesGeometry, ZERO X triangles!) */}
+      {/* Crisp Dual Acid Lime Optical Edge Highlights */}
       <lineSegments geometry={rimEdgesGeo}>
-        <lineBasicMaterial color="#9AE62E" />
+        <lineBasicMaterial color="#B6F33A" />
+      </lineSegments>
+      <lineSegments geometry={outerRimEdgesGeo}>
+        <lineBasicMaterial color="#9AE62E" transparent opacity={0.55} />
       </lineSegments>
 
       {/* Pure Empty Smoked Glass Panes separating outward on Explode */}
@@ -214,26 +235,26 @@ const LuxuryAirBoxMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
           <meshPhysicalMaterial
             color="#E8F0EB"
             transparent
-            opacity={0.18}
+            opacity={0.2}
             roughness={0.04}
-            metalness={0.15}
+            metalness={0.14}
             ior={1.54}
             clearcoat={1}
-            envMapIntensity={2.4}
+            envMapIntensity={2.5}
             side={THREE.DoubleSide}
             depthWrite={false}
           />
         </mesh>
       ))}
 
-      {/* Minimal Obsidian Display Pedestal Base */}
+      {/* Minimal Matte Charcoal Pedestal Base */}
       <RoundedBox
         args={[2.4, 0.26, 2.4]}
-        radius={0.02}
+        radius={0.025}
         position={[0, -1.07 - explode * 0.35, 0]}
         receiveShadow
       >
-        <meshStandardMaterial color="#18191B" roughness={0.62} metalness={0.18} />
+        <meshStandardMaterial color="#25272C" roughness={0.58} metalness={0.2} />
       </RoundedBox>
     </group>
   )
@@ -242,14 +263,13 @@ const LuxuryAirBoxMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 /* 04. UNFINISHED NOTEBOOK — Open flat linen book with curving blank cotton spreads */
 const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const linenPBR = useMemo(() => getBookLinenPBR(), [])
-  const floatRef = useRef<THREE.Mesh>(null)
+  const floatRef = useRef<THREE.Group>(null)
 
-  // Gently arched open-page geometry from central spine gutter outward
   const createPageSide = (dir: number) => {
-    const geo = new THREE.PlaneGeometry(1.18, 1.56, 22, 4)
+    const geo = new THREE.PlaneGeometry(1.18, 1.56, 24, 4)
     const pos = geo.attributes.position
     for (let i = 0; i < pos.count; i++) {
-      const localX = pos.getX(i) // -0.59 .. +0.59
+      const localX = pos.getX(i)
       const t = dir > 0 ? (localX + 0.59) / 1.18 : 1 - (localX + 0.59) / 1.18
       const archY = Math.sin(t * Math.PI) * 0.085 + (1 - Math.exp(-t * 4)) * 0.03
       pos.setZ(i, archY)
@@ -264,13 +284,13 @@ const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   useFrame(({ clock }) => {
     if (floatRef.current) {
       const t = clock.getElapsedTime()
-      floatRef.current.rotation.y = -(0.08 + explode * 0.55 + Math.sin(t * 1.4) * 0.04)
+      floatRef.current.rotation.z = 0.28 + explode * 0.65 + Math.sin(t * 1.4) * 0.07
     }
   })
 
   return (
     <group rotation={[0.58, -0.35, 0.08]} position={[0, -0.05, 0]}>
-      {/* Linen Left & Right Hardcover Boards laid open */}
+      {/* Warm Belgian Linen Left & Right Hardcover Boards laid open */}
       <RoundedBox
         args={[1.28, 0.06, 1.66]}
         radius={0.015}
@@ -283,6 +303,7 @@ const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
           map={linenPBR.map}
           normalMap={linenPBR.normalMap}
           roughnessMap={linenPBR.roughnessMap}
+          color="#DED7C5"
           roughness={0.88}
         />
       </RoundedBox>
@@ -298,6 +319,7 @@ const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
           map={linenPBR.map}
           normalMap={linenPBR.normalMap}
           roughnessMap={linenPBR.roughnessMap}
+          color="#DED7C5"
           roughness={0.88}
         />
       </RoundedBox>
@@ -307,7 +329,7 @@ const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
         <meshStandardMaterial
           map={linenPBR.map}
           normalMap={linenPBR.normalMap}
-          color="#9E9482"
+          color="#B5AC98"
           roughness={0.9}
         />
       </RoundedBox>
@@ -338,77 +360,128 @@ const UnfinishedNotebookMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
         <meshStandardMaterial color="#FBF8EE" roughness={0.94} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Floating Mid-Turned Blank Leaf */}
-      <mesh
-        ref={floatRef}
-        position={[0.02, 0.09 + explode * 0.22, 0]}
-        rotation={[0, -0.15, Math.PI * 0.06]}
-        castShadow
-      >
-        <boxGeometry args={[1.15, 0.01, 1.54]} />
-        <meshStandardMaterial color="#FCF9F2" roughness={0.95} />
-      </mesh>
+      {/* Spine-Hinged Turning Cotton Leaf (pivots cleanly from gutter x = 0) */}
+      <group ref={floatRef} position={[0, 0.075 + explode * 0.22, 0]}>
+        <mesh geometry={rightPageGeo} position={[0.58, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
+          <meshStandardMaterial color="#FCF9F2" roughness={0.94} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
     </group>
   )
 }
 
-/* 05. INVISIBLE UMBRELLA — Sleek matte charcoal handle + crystal clear ribs (matches reference) */
+/* 05. INVISIBLE UMBRELLA — Sleek matte handle + crystal ribs + spreaders + canopy scallops */
 const InvisibleUmbrellaMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const stonePBR = useMemo(() => getTravertinePBR(), [])
-  const ribGeometries = useMemo(() => {
-    const geos: THREE.TubeGeometry[] = []
+  const { ribGeometries, spreaderGeos, scallopGeos } = useMemo(() => {
+    const ribs: THREE.TubeGeometry[] = []
+    const spreaders: THREE.TubeGeometry[] = []
+    const scallops: THREE.TubeGeometry[] = []
+    const tips: THREE.Vector3[] = []
+
     for (let i = 0; i < 8; i++) {
       const angle = (i / 8) * Math.PI * 2
+      const tip = new THREE.Vector3(Math.cos(angle) * 1.24, 0.34, Math.sin(angle) * 1.24)
+      tips.push(tip)
+
       const curve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(0, 1.02, 0),
         new THREE.Vector3(Math.cos(angle) * 0.72, 0.9, Math.sin(angle) * 0.72),
-        new THREE.Vector3(Math.cos(angle) * 1.24, 0.34, Math.sin(angle) * 1.24)
+        tip
       )
-      geos.push(new THREE.TubeGeometry(curve, 24, 0.017, 10, false))
+      ribs.push(new THREE.TubeGeometry(curve, 24, 0.017, 10, false))
+
+      const spreaderCurve = new THREE.LineCurve3(
+        new THREE.Vector3(Math.cos(angle) * 0.04, 0.44, Math.sin(angle) * 0.04),
+        new THREE.Vector3(Math.cos(angle) * 0.62, 0.81, Math.sin(angle) * 0.62)
+      )
+      spreaders.push(new THREE.TubeGeometry(spreaderCurve, 6, 0.011, 8, false))
     }
-    return geos
+
+    for (let i = 0; i < 8; i++) {
+      const p1 = tips[i]
+      const p2 = tips[(i + 1) % 8]
+      const midAngle = ((i + 0.5) / 8) * Math.PI * 2
+      const mid = new THREE.Vector3(Math.cos(midAngle) * 1.08, 0.43, Math.sin(midAngle) * 1.08)
+      scallops.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(p1, mid, p2), 14, 0.013, 8, false))
+    }
+
+    return { ribGeometries: ribs, spreaderGeos: spreaders, scallopGeos: scallops }
   }, [])
 
   return (
     <group>
-      <group rotation={[0.12, 0.15, -0.42]} position={[0.06, 0.12, 0]}>
+      {/* Lifted cleanly above travertine slab so J-hook never clips plinth */}
+      <group rotation={[0.12, 0.15, -0.4]} position={[0.08, 0.42, 0]}>
         {/* Matte Charcoal Shaft */}
-        <mesh position={[0, -0.04, 0]} castShadow>
-          <cylinderGeometry args={[0.032, 0.034, 2.15, 20]} />
-          <meshStandardMaterial color="#1E1F22" roughness={0.45} metalness={0.3} />
+        <mesh position={[0, -0.02, 0]} castShadow>
+          <cylinderGeometry args={[0.032, 0.034, 2.08, 20]} />
+          <meshStandardMaterial color="#27292E" roughness={0.42} metalness={0.34} />
         </mesh>
 
         {/* Top Ferrule */}
-        <mesh position={[0, 1.15 + explode * 0.25, 0]} castShadow>
+        <mesh position={[0, 1.12 + explode * 0.25, 0]} castShadow>
           <cylinderGeometry args={[0.018, 0.038, 0.24, 16]} />
-          <meshStandardMaterial color="#232428" roughness={0.42} metalness={0.3} />
+          <meshStandardMaterial color="#2D2F35" roughness={0.4} metalness={0.34} />
+        </mesh>
+
+        {/* Sliding Runner Collar Ring */}
+        <mesh position={[0, 0.44 + explode * 0.12, 0]} castShadow>
+          <cylinderGeometry args={[0.048, 0.048, 0.11, 20]} />
+          <meshStandardMaterial color="#C8A24E" metalness={0.85} roughness={0.26} />
         </mesh>
 
         {/* J-Hook Handle */}
-        <group position={[0, -1.16 - explode * 0.32, 0]}>
+        <group position={[0, -1.1 - explode * 0.32, 0]}>
           <mesh position={[0, 0.02, 0]} castShadow>
             <cylinderGeometry args={[0.048, 0.048, 0.32, 20]} />
-            <meshStandardMaterial color="#1B1B1D" roughness={0.58} />
+            <meshStandardMaterial color="#242529" roughness={0.54} />
           </mesh>
           <mesh position={[0.14, -0.14, 0]} rotation={[0, 0, Math.PI]} castShadow>
             <torusGeometry args={[0.14, 0.048, 16, 28, Math.PI]} />
-            <meshStandardMaterial color="#1B1B1D" roughness={0.58} />
+            <meshStandardMaterial color="#242529" roughness={0.54} />
           </mesh>
         </group>
 
-        {/* 8 Crystal-Clear Skeletal Glass Ribs (Zero Fabric Canopy) */}
+        {/* 8 Skeletal Glass Ribs + 8 Inner Spreaders + 8 Scalloped Canopy Edges */}
         <group position={[0, explode * 0.34, 0]}>
           {ribGeometries.map((geo, idx) => (
-            <mesh key={idx} geometry={geo} castShadow>
+            <mesh key={`rib-${idx}`} geometry={geo} castShadow>
               <meshPhysicalMaterial
                 color="#EAF6FF"
                 transparent
-                opacity={0.46}
-                roughness={0.05}
+                opacity={0.54}
+                roughness={0.04}
                 metalness={0.14}
-                ior={1.52}
+                ior={1.54}
                 clearcoat={1}
-                envMapIntensity={2.6}
+                envMapIntensity={2.8}
+                depthWrite={false}
+              />
+            </mesh>
+          ))}
+          {spreaderGeos.map((geo, idx) => (
+            <mesh key={`spr-${idx}`} geometry={geo}>
+              <meshPhysicalMaterial
+                color="#DDF2FF"
+                transparent
+                opacity={0.44}
+                roughness={0.06}
+                ior={1.5}
+                envMapIntensity={2.4}
+                depthWrite={false}
+              />
+            </mesh>
+          ))}
+          {scallopGeos.map((geo, idx) => (
+            <mesh key={`scl-${idx}`} geometry={geo}>
+              <meshPhysicalMaterial
+                color="#F2FAFF"
+                transparent
+                opacity={0.48}
+                roughness={0.04}
+                ior={1.54}
+                envMapIntensity={2.8}
                 depthWrite={false}
               />
             </mesh>
@@ -418,9 +491,9 @@ const InvisibleUmbrellaMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 
       {/* Limestone Museum Plinth Below */}
       <RoundedBox
-        args={[2.3, 0.28, 1.7]}
-        radius={0.02}
-        position={[0, -1.18 - explode * 0.28, 0]}
+        args={[2.3, 0.26, 1.7]}
+        radius={0.025}
+        position={[0, -1.32 - explode * 0.28, 0]}
         receiveShadow
       >
         <meshStandardMaterial
@@ -433,7 +506,7 @@ const InvisibleUmbrellaMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 06. PREMIUM NOTHING JAR — Square-shouldered optical apothecary bottle + wax cap */
+/* 06. PREMIUM NOTHING JAR — Rounded-shoulder optical apothecary bottle + dipped wax drips */
 const PremiumNothingJarMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const stonePBR = useMemo(() => getTravertinePBR(), [])
   const labelTex = useMemo(
@@ -441,47 +514,75 @@ const PremiumNothingJarMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
     []
   )
 
+  const bottleGeo = useMemo(() => {
+    const outerCurve = new THREE.SplineCurve([
+      new THREE.Vector2(0.0, -0.96),
+      new THREE.Vector2(0.62, -0.96),
+      new THREE.Vector2(0.76, -0.8),
+      new THREE.Vector2(0.78, 0.12),
+      new THREE.Vector2(0.66, 0.42),
+      new THREE.Vector2(0.34, 0.62),
+      new THREE.Vector2(0.32, 0.88),
+      new THREE.Vector2(0.39, 0.94)
+    ])
+    const outerPts = outerCurve.getPoints(30)
+    const innerPts = [
+      new THREE.Vector2(0.34, 0.96),
+      new THREE.Vector2(0.25, 0.86),
+      new THREE.Vector2(0.26, 0.6),
+      new THREE.Vector2(0.66, 0.1),
+      new THREE.Vector2(0.64, -0.78),
+      new THREE.Vector2(0.0, -0.82)
+    ]
+    return new THREE.LatheGeometry([...outerPts, ...innerPts], 56)
+  }, [])
+
   return (
     <group>
-      <RoundedBox
-        args={[1.38, 1.56, 1.38]}
-        radius={0.16}
-        smoothness={4}
-        position={[0, -0.08, 0]}
-        castShadow
-      >
+      <mesh geometry={bottleGeo} position={[0, -0.06, 0]} castShadow>
         <meshPhysicalMaterial
           color="#EAF6FF"
           transparent
-          opacity={0.32}
-          ior={1.54}
+          opacity={0.3}
+          ior={1.55}
           roughness={0.03}
           metalness={0.12}
           clearcoat={1}
           envMapIntensity={2.6}
           depthWrite={false}
         />
-      </RoundedBox>
-
-      {/* Front Minimal Archive Seal */}
-      <mesh position={[0, -0.1, 0.7]}>
-        <planeGeometry args={[0.88, 0.4]} />
-        <meshStandardMaterial map={labelTex} roughness={0.65} />
       </mesh>
 
-      {/* Matte Obsidian Wax Seal Cap */}
-      <group position={[0, 0.88 + explode * 0.65, 0]}>
+      {/* Curved Minimal Archive Seal flush against cylindrical torso */}
+      <mesh position={[0, -0.32, 0]}>
+        <cylinderGeometry args={[0.785, 0.785, 0.44, 48, 1, true, -0.68, 1.36]} />
+        <meshStandardMaterial map={labelTex} roughness={0.62} />
+      </mesh>
+
+      {/* Matte Obsidian Dipped-Wax Stopper + Sculpted Wax Tears */}
+      <group position={[0, 0.96 + explode * 0.65, 0]}>
         <mesh castShadow>
-          <cylinderGeometry args={[0.52, 0.56, 0.4, 36]} />
-          <meshStandardMaterial color="#161618" roughness={0.48} metalness={0.1} />
+          <cylinderGeometry args={[0.42, 0.45, 0.34, 36]} />
+          <meshStandardMaterial color="#18191D" roughness={0.44} metalness={0.12} />
         </mesh>
+        {[
+          { x: 0.31, y: -0.24, z: 0.28, h: 0.3 },
+          { x: -0.29, y: -0.2, z: 0.29, h: 0.22 },
+          { x: 0.12, y: -0.28, z: -0.36, h: 0.38 },
+          { x: -0.35, y: -0.18, z: -0.12, h: 0.18 }
+        ].map((d, idx) => (
+          <mesh key={idx} position={[d.x, d.y, d.z]} castShadow>
+            <capsuleGeometry args={[0.045, d.h, 8, 12]} />
+            <meshStandardMaterial color="#18191D" roughness={0.44} metalness={0.12} />
+          </mesh>
+        ))}
       </group>
 
-      {/* Limestone Pedestal */}
+      {/* Limestone Pedestal flush beneath base */}
       <RoundedBox
         args={[2.35, 0.24, 1.75]}
-        radius={0.02}
-        position={[0, -1.04 - explode * 0.32, 0]}
+        radius={0.025}
+        position={[0, -1.16 - explode * 0.32, 0]}
         receiveShadow
       >
         <meshStandardMaterial map={stonePBR.map} normalMap={stonePBR.normalMap} roughness={0.8} />
@@ -490,7 +591,7 @@ const PremiumNothingJarMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 07. DECORATIVE USB CABLE — Coiled black/gold herringbone cord + blind brass cylinders */
+/* 07. DECORATIVE USB CABLE — Collinear coiled cord + blind brass cylinders */
 const DecorativeUsbCableMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const cordPBR = useMemo(() => getBraidedCordPBR(), [])
   const brassPBR = useMemo(() => getAnisotropicMetalPBR('#CFA952'), [])
@@ -498,32 +599,31 @@ const DecorativeUsbCableMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 
   const { cordGeo, endA, endB } = useMemo(() => {
     const pts: THREE.Vector3[] = []
-    const loops = 2.65
-    const steps = 140
+    const loops = 2.5
+    const steps = 128
     for (let i = 0; i <= steps; i++) {
       const t = i / steps
-      const a = t * Math.PI * 2 * loops
-      const r = 0.72 + Math.sin(t * Math.PI) * 0.12
+      const a = t * Math.PI * 2 * loops + Math.PI * 0.25
+      const r = 0.72 + Math.sin(t * Math.PI) * 0.1
       const x = Math.cos(a) * r
-      const z = Math.sin(a) * r * 0.88
-      const y = -0.1 + t * 0.28 + Math.sin(a * 0.5) * 0.03
+      const z = Math.sin(a) * r * 0.85
+      const y = -0.1 + t * 0.24
       pts.push(new THREE.Vector3(x, y, z))
     }
-    // Lead both ends cleanly forward-right side-by-side just like decorative-usb-cable.jpg!
-    const pA = new THREE.Vector3(0.45, -0.08, 0.92)
-    const pB = new THREE.Vector3(0.75, -0.08, 0.76)
-    pts.unshift(pB)
-    pts.push(pA)
+    // Smooth parallel S-tangents forward along +Z so solid brass pins sit perfectly collinear
+    pts.unshift(new THREE.Vector3(0.42, -0.09, 0.98), new THREE.Vector3(0.42, -0.09, 0.76))
+    pts.push(new THREE.Vector3(0.76, -0.09, 0.76), new THREE.Vector3(0.76, -0.09, 0.98))
+
     const curve = new THREE.CatmullRomCurve3(pts)
     return {
       cordGeo: new THREE.TubeGeometry(curve, 180, 0.072, 18, false),
-      endA: pA,
-      endB: pB
+      endA: new THREE.Vector3(0.42, -0.09, 1.0),
+      endB: new THREE.Vector3(0.76, -0.09, 1.0)
     }
   }, [])
 
   return (
-    <group rotation={[0.55, -0.4, 0]}>
+    <group rotation={[0.52, -0.34, 0]}>
       {/* Braided Black + Metallic Gold Woven Cord */}
       <mesh geometry={cordGeo} castShadow receiveShadow>
         <meshStandardMaterial
@@ -536,31 +636,31 @@ const DecorativeUsbCableMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
         />
       </mesh>
 
-      {/* Twin Parallel Solid Brushed-Gold Blind Cylinders (Zero USB Pins) */}
+      {/* Collinear Strain Reliefs + Twin Blind Solid Brass Cylinders (Zero USB Pins) */}
       {[endA, endB].map((p, idx) => (
-        <mesh
-          key={idx}
-          position={[p.x + (idx === 0 ? 0.16 : 0.14), p.y + explode * 0.12, p.z + 0.18 + explode * 0.2]}
-          rotation={[Math.PI / 2, 0, -0.48]}
-          castShadow
-          receiveShadow
-        >
-          <cylinderGeometry args={[0.095, 0.095, 0.52, 32]} />
-          <meshStandardMaterial
-            map={brassPBR.map}
-            normalMap={brassPBR.normalMap}
-            roughnessMap={brassPBR.roughnessMap}
-            metalness={0.94}
-            roughness={0.22}
-          />
-        </mesh>
+        <group key={idx} position={[p.x, p.y + explode * 0.12, p.z + explode * 0.2]}>
+          <mesh position={[0, 0, 0.04]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.088, 0.082, 0.12, 24]} />
+            <meshStandardMaterial color="#18191D" roughness={0.55} metalness={0.25} />
+          </mesh>
+          <mesh position={[0, 0, 0.34]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.096, 0.096, 0.52, 32]} />
+            <meshStandardMaterial
+              map={brassPBR.map}
+              normalMap={brassPBR.normalMap}
+              roughnessMap={brassPBR.roughnessMap}
+              metalness={0.94}
+              roughness={0.2}
+            />
+          </mesh>
+        </group>
       ))}
 
-      {/* Subtle Travertine Base */}
+      {/* Flush Travertine Desk Slab */}
       <RoundedBox
         args={[2.6, 0.2, 2.6]}
-        radius={0.02}
-        position={[0, -0.32 - explode * 0.35, 0]}
+        radius={0.025}
+        position={[0, -0.28 - explode * 0.35, 0]}
         receiveShadow
       >
         <meshStandardMaterial map={stonePBR.map} normalMap={stonePBR.normalMap} roughness={0.82} />
@@ -569,15 +669,27 @@ const DecorativeUsbCableMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 08. UNNECESSARY BUTTON — Pitted volcanic basalt cube on cream plinth + lime cap */
+/* 08. UNNECESSARY BUTTON — Pitted volcanic basalt cube on cream plinth + crowned lime dome */
 const UnnecessaryButtonMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const [pressed, setPressed] = useState(false)
   const basaltPBR = useMemo(() => getBasaltPBR(), [])
   const domeOffset = pressed ? -0.09 : explode * 0.62
 
+  const domeGeo = useMemo(() => {
+    const curve = new THREE.SplineCurve([
+      new THREE.Vector2(0.0, 0.14),
+      new THREE.Vector2(0.28, 0.138),
+      new THREE.Vector2(0.45, 0.112),
+      new THREE.Vector2(0.48, 0.02),
+      new THREE.Vector2(0.48, -0.11),
+      new THREE.Vector2(0.0, -0.11)
+    ])
+    return new THREE.LatheGeometry(curve.getPoints(20), 48)
+  }, [])
+
   return (
     <group rotation={[0.06, -0.78, 0]}>
-      {/* Porous Honed Black Basalt Cube (matches unnecessary-button.jpg) */}
+      {/* Pitted Volcanic Charcoal Basalt Cube (high catchlight visibility) */}
       <RoundedBox
         args={[1.65, 1.38, 1.65]}
         radius={0.045}
@@ -589,27 +701,28 @@ const UnnecessaryButtonMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
         <meshStandardMaterial
           map={basaltPBR.map}
           normalMap={basaltPBR.normalMap}
-          normalScale={new THREE.Vector2(2.4, 2.4)}
+          normalScale={new THREE.Vector2(2.8, 2.8)}
           roughnessMap={basaltPBR.roughnessMap}
-          roughness={0.88}
-          metalness={0.06}
+          color="#585B61"
+          roughness={0.84}
+          metalness={0.08}
         />
       </RoundedBox>
 
-      {/* Acid Lime Skirt & Clickable Plunger Puck */}
+      {/* Acid Lime Skirt & Crowned Plunger Dome */}
       <mesh position={[0, 0.56 + explode * 0.2, 0]} castShadow>
         <cylinderGeometry args={[0.58, 0.62, 0.055, 48]} />
         <meshStandardMaterial color="#B6F33A" roughness={0.32} metalness={0.12} />
       </mesh>
       <mesh
+        geometry={domeGeo}
         position={[0, 0.68 + domeOffset, 0]}
         onPointerDown={() => setPressed(true)}
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
         castShadow
       >
-        <cylinderGeometry args={[0.46, 0.48, 0.24, 48]} />
-        <meshStandardMaterial color="#B6F33A" roughness={0.28} metalness={0.14} />
+        <meshStandardMaterial color="#B6F33A" roughness={0.26} metalness={0.16} />
       </mesh>
 
       {/* Crisp Off-White Ceramic Plinth Base */}
@@ -627,28 +740,54 @@ const UnnecessaryButtonMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 09. LUXURY EMPTY FRAME — Walnut hardwood portrait rails + brass slip liner (hollow) */
+/* 09. LUXURY EMPTY FRAME — True 45° mitered American walnut portrait frame + brass slip */
 const LuxuryEmptyFrameMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const walnutPBR = useMemo(() => getWalnutWoodPBR(), [])
   const gap = explode * 0.26
 
+  const { topRailGeo, sideRailGeo } = useMemo(() => {
+    const buildMiterBar = (outerLen: number, width: number, depth: number) => {
+      const ho = outerLen / 2
+      const hi = outerLen / 2 - width
+      const shape = new THREE.Shape()
+      shape.moveTo(-ho, width / 2)
+      shape.lineTo(ho, width / 2)
+      shape.lineTo(hi, -width / 2)
+      shape.lineTo(-hi, -width / 2)
+      shape.closePath()
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.01,
+        bevelSegments: 2
+      })
+      geo.center()
+      return geo
+    }
+    return {
+      topRailGeo: buildMiterBar(1.96, 0.18, 0.16),
+      sideRailGeo: buildMiterBar(2.48, 0.18, 0.16)
+    }
+  }, [])
+
   return (
     <group>
-      {/* Top & Bottom Walnut Moulding */}
-      <RoundedBox args={[1.95, 0.17, 0.17]} radius={0.02} position={[0, 1.15 + gap, 0]} castShadow>
-        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} roughness={0.46} />
-      </RoundedBox>
-      <RoundedBox args={[1.95, 0.17, 0.17]} radius={0.02} position={[0, -1.15 - gap, 0]} castShadow>
-        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} roughness={0.46} />
-      </RoundedBox>
+      {/* Top & Bottom 45° Mitered Walnut Mouldings */}
+      <mesh geometry={topRailGeo} position={[0, 1.15 + gap, 0]} castShadow>
+        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} color="#A67F5C" roughness={0.44} />
+      </mesh>
+      <mesh geometry={topRailGeo} position={[0, -1.15 - gap, 0]} rotation={[0, 0, Math.PI]} castShadow>
+        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} color="#A67F5C" roughness={0.44} />
+      </mesh>
 
-      {/* Left & Right Walnut Moulding */}
-      <RoundedBox args={[0.17, 2.47, 0.17]} radius={0.02} position={[-0.89 - gap, 0, 0]} castShadow>
-        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} roughness={0.46} />
-      </RoundedBox>
-      <RoundedBox args={[0.17, 2.47, 0.17]} radius={0.02} position={[0.89 + gap, 0, 0]} castShadow>
-        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} roughness={0.46} />
-      </RoundedBox>
+      {/* Left & Right 45° Mitered Walnut Mouldings */}
+      <mesh geometry={sideRailGeo} position={[-0.89 - gap, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} color="#A67F5C" roughness={0.44} />
+      </mesh>
+      <mesh geometry={sideRailGeo} position={[0.89 + gap, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow>
+        <meshStandardMaterial map={walnutPBR.map} normalMap={walnutPBR.normalMap} color="#A67F5C" roughness={0.44} />
+      </mesh>
 
       {/* Champagne Brass Inner Fillet Strips */}
       {[
@@ -659,17 +798,17 @@ const LuxuryEmptyFrameMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
       ].map(([x, y, w, h], i) => (
         <mesh key={i} position={[x, y, 0.035]}>
           <boxGeometry args={[w, h, 0.08]} />
-          <meshStandardMaterial color="#D4B56C" metalness={0.9} roughness={0.24} />
+          <meshStandardMaterial color="#DFC072" metalness={0.92} roughness={0.22} />
         </mesh>
       ))}
     </group>
   )
 }
 
-/* 10. THE SILENT ALARM — Upright charcoal puck facing front 3/4 + single 12-o'clock lime dot */
+/* 10. THE SILENT ALARM — Bead-blasted dark titanium drum on travertine + lime 12h dot */
 const SilentAlarmMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const stonePBR = useMemo(() => getTravertinePBR(), [])
-  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#2E3035'), [])
+  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#52565E'), [])
   const dotRef = useRef<THREE.Mesh | null>(null)
 
   useFrame(({ clock }) => {
@@ -679,49 +818,49 @@ const SilentAlarmMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 
   return (
     <group rotation={[0.06, -0.26, 0]}>
-      {/* Upright Anodized Charcoal Puck Drum sitting directly on Travertine (matches the-silent-alarm.jpg) */}
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} castShadow receiveShadow>
+      {/* Upright Anodized Titanium Drum seated flush atop travertine */}
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} castShadow receiveShadow>
         <cylinderGeometry args={[0.98, 0.98, 0.62, 56]} />
         <meshStandardMaterial
           map={metalPBR.map}
           normalMap={metalPBR.normalMap}
           roughnessMap={metalPBR.roughnessMap}
-          color="#2A2B2F"
-          metalness={0.78}
-          roughness={0.32}
-          envMapIntensity={1.6}
+          color="#565A63"
+          metalness={0.76}
+          roughness={0.28}
+          envMapIntensity={1.95}
         />
       </mesh>
 
       {/* Chamfered Bezel Frame Ring */}
-      <mesh position={[0, -0.02, 0.31 + explode * 0.25]} castShadow>
+      <mesh position={[0, -0.01, 0.31 + explode * 0.25]} castShadow>
         <torusGeometry args={[0.93, 0.048, 16, 56]} />
-        <meshStandardMaterial color="#34363B" metalness={0.82} roughness={0.26} envMapIntensity={1.6} />
+        <meshStandardMaterial color="#676B75" metalness={0.82} roughness={0.24} envMapIntensity={1.95} />
       </mesh>
 
-      {/* Recessed Deep Matte Charcoal Dial Face (No hands, no digits) */}
-      <mesh position={[0, -0.02, 0.315 + explode * 0.42]}>
+      {/* Recessed Deep Matte Charcoal Dial Face */}
+      <mesh position={[0, -0.01, 0.315 + explode * 0.42]}>
         <circleGeometry args={[0.89, 56]} />
-        <meshStandardMaterial color="#141416" roughness={0.92} metalness={0.08} />
+        <meshStandardMaterial color="#191A1D" roughness={0.88} metalness={0.1} />
       </mesh>
 
       {/* Single Calm Acid Lime Dot at 12 o'clock */}
-      <mesh ref={dotRef} position={[0, 0.61, 0.33 + explode * 0.45]}>
-        <circleGeometry args={[0.046, 24]} />
+      <mesh ref={dotRef} position={[0, 0.62, 0.33 + explode * 0.45]}>
+        <circleGeometry args={[0.048, 24]} />
         <meshBasicMaterial color="#B6F33A" />
       </mesh>
 
-      {/* Flush Cylindrical Side Snooze Pusher on Right Flank */}
-      <mesh position={[0.99 + explode * 0.32, -0.02, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+      {/* Flush Cylindrical Side Snooze Pusher */}
+      <mesh position={[0.99 + explode * 0.32, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.14, 0.14, 0.12, 28]} />
-        <meshStandardMaterial color="#36383E" metalness={0.82} roughness={0.26} />
+        <meshStandardMaterial color="#636770" metalness={0.82} roughness={0.24} />
       </mesh>
 
       {/* Porous Pale Travertine Shelf */}
       <RoundedBox
         args={[2.7, 0.34, 1.65]}
         radius={0.025}
-        position={[0, -1.18 - explode * 0.25, 0]}
+        position={[0, -1.16 - explode * 0.25, 0]}
         receiveShadow
       >
         <meshStandardMaterial
@@ -735,40 +874,93 @@ const SilentAlarmMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   )
 }
 
-/* 11. POCKET-SIZED NOTHING — Chamfered brushed titanium case + velvet tray (matches reference) */
+/* 11. POCKET-SIZED NOTHING — Octagonal chamfered titanium clam case + 3-barrel hinge */
 const PocketNothingMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
-  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#B4B3AE'), [])
+  const metalPBR = useMemo(() => getAnisotropicMetalPBR('#B8B7B2'), [])
   const lidAngle = -(0.88 + explode * 1.05)
+
+  const { lowerShellGeo, lidShellGeo } = useMemo(() => {
+    const makeOctagonHull = (w: number, d: number, chamfer: number, h: number) => {
+      const hw = w / 2
+      const hd = d / 2
+      const s = new THREE.Shape()
+      s.moveTo(-hw + chamfer, -hd)
+      s.lineTo(hw - chamfer, -hd)
+      s.lineTo(hw, -hd + chamfer)
+      s.lineTo(hw, hd - chamfer)
+      s.lineTo(hw - chamfer, hd)
+      s.lineTo(-hw + chamfer, hd)
+      s.lineTo(-hw, hd - chamfer)
+      s.lineTo(-hw, -hd + chamfer)
+      s.closePath()
+      const geo = new THREE.ExtrudeGeometry(s, {
+        depth: h,
+        bevelEnabled: true,
+        bevelThickness: 0.028,
+        bevelSize: 0.024,
+        bevelSegments: 3
+      })
+      geo.rotateX(-Math.PI / 2)
+      geo.center()
+      return geo
+    }
+    return {
+      lowerShellGeo: makeOctagonHull(1.66, 1.16, 0.18, 0.22),
+      lidShellGeo: makeOctagonHull(1.66, 1.16, 0.18, 0.14)
+    }
+  }, [])
 
   return (
     <group rotation={[0.45, -0.45, 0]}>
-      <RoundedBox args={[1.65, 0.28, 1.15]} radius={0.09} smoothness={3} position={[0, -0.14, 0]} castShadow>
+      {/* Octagonal Chamfered Lower Titanium Shell */}
+      <mesh geometry={lowerShellGeo} position={[0, -0.14, 0]} castShadow receiveShadow>
         <meshStandardMaterial
           map={metalPBR.map}
           normalMap={metalPBR.normalMap}
           roughnessMap={metalPBR.roughnessMap}
           metalness={0.92}
-          roughness={0.26}
+          roughness={0.24}
         />
+      </mesh>
+
+      {/* Stepped Brushed Inner Flange + Deep Charcoal Velvet Void Cavity */}
+      <RoundedBox args={[1.44, 0.08, 0.96]} radius={0.03} position={[0, -0.02, 0]}>
+        <meshStandardMaterial color="#8A8B8E" metalness={0.85} roughness={0.3} />
+      </RoundedBox>
+      <RoundedBox args={[1.34, 0.1, 0.86]} radius={0.03} position={[0, -0.005, 0]}>
+        <meshStandardMaterial color="#0A0A0C" roughness={0.99} />
       </RoundedBox>
 
-      {/* Deep Flocked Charcoal Velvet Void Cavity */}
-      <RoundedBox args={[1.38, 0.12, 0.9]} radius={0.04} position={[0, -0.02, 0]}>
-        <meshStandardMaterial color="#09090B" roughness={0.99} />
-      </RoundedBox>
+      {/* Front Brass Thumbnail Clasp Notch */}
+      <mesh position={[0, -0.04, 0.59]} castShadow>
+        <boxGeometry args={[0.24, 0.06, 0.04]} />
+        <meshStandardMaterial color="#CFA952" metalness={0.9} roughness={0.22} />
+      </mesh>
 
-      {/* Hinged Upper Lid */}
-      <group position={[0, 0.01, -0.55]} rotation={[lidAngle, 0, 0]}>
-        <RoundedBox args={[1.65, 0.2, 1.15]} radius={0.09} smoothness={3} position={[0, 0.1, 0.55]} castShadow>
+      {/* Precision 3-Barrel Knuckle Hinge along Rear Spine */}
+      {[-0.36, 0, 0.36].map((x, idx) => (
+        <mesh key={idx} position={[x, 0.0, -0.58]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.048, 0.048, 0.18, 20]} />
+          <meshStandardMaterial
+            color={idx === 1 ? '#CFA952' : '#B8B7B2'}
+            metalness={0.92}
+            roughness={0.22}
+          />
+        </mesh>
+      ))}
+
+      {/* Hinged Upper Octagonal Lid */}
+      <group position={[0, 0.01, -0.56]} rotation={[lidAngle, 0, 0]}>
+        <mesh geometry={lidShellGeo} position={[0, 0.09, 0.56]} castShadow>
           <meshStandardMaterial
             map={metalPBR.map}
             normalMap={metalPBR.normalMap}
             roughnessMap={metalPBR.roughnessMap}
-            color="#C2C1BC"
+            color="#C8C7C2"
             metalness={0.92}
-            roughness={0.24}
+            roughness={0.22}
           />
-        </RoundedBox>
+        </mesh>
       </group>
     </group>
   )
@@ -779,7 +971,6 @@ const PremiumPaperweightMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
   const brassPBR = useMemo(() => getAnisotropicMetalPBR('#CFA952'), [])
   const stonePBR = useMemo(() => getTravertinePBR(), [])
 
-  // Wide flat-wall extruded hollow brass cylinder band matching premium-paperweight.jpg
   const brassRingGeo = useMemo(() => {
     const outer = new THREE.Shape()
     outer.absarc(0, 0, 0.56, 0, Math.PI * 2, false)
@@ -801,31 +992,29 @@ const PremiumPaperweightMesh: React.FC<MeshProps> = ({ explode = 0 }) => {
 
   return (
     <group rotation={[0.12, -0.1, 0]}>
-      {/* Left: Mirror-Polished Black Obsidian Sphere resting cleanly on Limestone */}
       <mesh position={[-0.72 - explode * 0.28, -0.18 + explode * 0.3, 0.08]} castShadow receiveShadow>
         <sphereGeometry args={[0.58, 56, 56]} />
         <meshPhysicalMaterial
-          color="#101114"
-          roughness={0.04}
-          metalness={0.24}
+          color="#24272E"
+          roughness={0.05}
+          metalness={0.28}
           clearcoat={1}
           clearcoatRoughness={0.03}
           reflectivity={1}
-          envMapIntensity={2.0}
+          envMapIntensity={2.3}
         />
       </mesh>
 
-      {/* Right: Wide Upright Brushed Solid Brass Cylinder Ring standing side-by-side */}
       <group position={[0.72 + explode * 0.28, -0.18 + explode * 0.22, -0.04]} rotation={[0, -0.45, 0]}>
         <mesh geometry={brassRingGeo} castShadow receiveShadow>
           <meshStandardMaterial
             map={brassPBR.map}
             normalMap={brassPBR.normalMap}
             roughnessMap={brassPBR.roughnessMap}
-            color="#D4AF5A"
+            color="#E8C66D"
             metalness={0.94}
-            roughness={0.22}
-            envMapIntensity={1.9}
+            roughness={0.2}
+            envMapIntensity={2.1}
           />
         </mesh>
       </group>
@@ -906,6 +1095,10 @@ export const Product3DMesh: React.FC<{ slug: string; explode?: number }> = ({ sl
       return <UnwiredHeadphonesMesh explode={explode} />
     case '24k-paperclip':
       return <Paperclip24kMesh explode={explode} />
+    case 'aero-spoiler-bookend':
+      return <AeroSpoilerBookendMesh explode={explode} />
+    case 'inkless-fountain-pen':
+      return <InklessFountainPenMesh explode={explode} />
     default:
       return <LuxuryAirBoxMesh explode={explode} />
   }

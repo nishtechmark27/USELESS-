@@ -1,4 +1,21 @@
 import * as THREE from 'three'
+export {
+  getWetTreadPBR,
+  getWetSidewallPBR,
+  getKilnBrickPBR,
+  getTravertinePBR,
+  getBasaltPBR,
+  getBraidedCordPBR,
+  getWalnutWoodPBR,
+  getBookLinenPBR,
+  getAnisotropicMetalPBR,
+  getCarbonTwillPBR,
+  getEngravedScissorsTexture,
+  getPitwallScreenTexture,
+  getPressureGaugeTexture,
+  getTrophyPlaqueTexture,
+  getVinylGrooveTexture
+} from './PBRTextures'
 
 const textureCache = new Map<string, THREE.CanvasTexture>()
 
