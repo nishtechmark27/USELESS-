@@ -1,0 +1,27 @@
+:root {
+  /* Core Palette */
+  --color-cream: #F4F1E8;
+  --color-cream-muted: #EAE5D7;
+  --color-cream-elevated: #FAF8F2;
+  --color-black: #171717;
+  --color-obsidian: #0E0E0E;
+  --color-lime: #B6F33A;
+  --color-lime-hover: #C8FA5E;
+  --color-stone: #8A8984;
+  --color-stone-light: #B8B6AF;
+
+  /* Borders & Rules */
+  --border-light: rgba(23, 23, 23, 0.14);
+  --border-strong: rgba(23, 23, 23, 0.28);
+  --border-dark: rgba(244, 241, 232, 0.16);
+  --border-dark-strong: rgba(244, 241, 232, 0.32);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono-ui: 'Space Grotesk', sans-serif;
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
