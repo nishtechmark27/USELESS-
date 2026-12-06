@@ -337,7 +337,7 @@ export const FloatingNavbar: React.FC = () => {
 
             <div className="mt-10 pt-6 border-t border-[#F4F1E8]/15 font-ui text-[11px] tracking-[0.16em] text-[#8A8984] uppercase">
               <div>Team Name: Shadow Company</div>
-              <div className="mt-1 text-[#B6F33A]">Team ID: TEAM-26-OO13</div>
+              <div className="mt-1 text-[#B6F33A]">Team ID: TEAM-26-0014</div>
             </div>
           </motion.div>
         )}

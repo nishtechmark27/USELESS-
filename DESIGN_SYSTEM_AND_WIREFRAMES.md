@@ -114,7 +114,7 @@ USELESS™
 9. **VIP Nothing Club:** Editorial dark/lime feature block for the satirical membership tier (zero login required; instant local badge).
 10. **Interactive Useless Meter Showcase:** Interactive dial/meter comparing futility scores across objects.
 11. **Journal Highlights:** 3 editorial essays from *The Journal of Non-Utility*.
-12. **Newsletter & Final CTA + Footer:** Acid-lime/black final statement + Newsletter form + Footer displaying `USELESS™`, `THE WORLD'S MOST USELESS COMPANY.`, `Team Name: Shadow Company`, `Team ID: TEAM-26-OO13`, `© 2026 USELESS™. All rights reserved.`.
+12. **Newsletter & Final CTA + Footer:** Acid-lime/black final statement + Newsletter form + Footer displaying `USELESS™`, `THE WORLD'S MOST USELESS COMPANY.`, `Team Name: Shadow Company`, `Team ID: TEAM-26-0014`, `© 2026 USELESS™. All rights reserved.`.
 
 ### Product Detail Page Wireframe (`/product/:slug`)
 - **Desktop (1440px):** 12-col split: Cols 1–7 Sticky Editorial Gallery (large 4:5 stage, hover zoom lens, angle thumbnails, click-to-lightbox modal) | Cols 8–12 Product Campaign Panel (Series tag, Oversized `Playfair` title, fictional INR price, demo availability notice, humorous tagline, Quantity + Magnetic `ADD TO CART` with fly-to-cart trigger, Wishlist & Compare actions, Animated `Useless Meter` bar/dial, Pointless Rating).

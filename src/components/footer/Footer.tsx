@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                 Team Name: Shadow Company
               </div>
               <div className="mt-0.5 font-ui text-sm text-[#B8B6AF]">
-                Team ID: TEAM-26-OO13
+                Team ID: TEAM-26-0014
               </div>
             </div>
           </div>
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
             <span className="text-[#F4F1E8]">USELESS™</span>
             <span>THE WORLD'S MOST USELESS COMPANY.</span>
             <span>Team Name: Shadow Company</span>
-            <span>Team ID: TEAM-26-OO13</span>
+            <span>Team ID: TEAM-26-0014</span>
           </div>
           <div className="text-[#B8B6AF]">
             © 2026 USELESS™. All rights reserved.

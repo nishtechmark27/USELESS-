@@ -28,7 +28,7 @@ export const OurStoryPage: React.FC = () => {
       <section className="px-4 sm:px-8 pb-16">
         <div className="mx-auto max-w-7xl">
           <p className="font-ui text-[11px] tracking-[0.2em] text-[#8A8984] uppercase">
-            ABOUT SHADOW COMPANY — TEAM-26-OO13
+            ABOUT SHADOW COMPANY — TEAM-26-0014
           </p>
           <KineticText
             as="h1"

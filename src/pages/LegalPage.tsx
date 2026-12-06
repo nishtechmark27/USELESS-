@@ -31,7 +31,7 @@ const LEGAL_DATA = {
     sections: [
       {
         heading: 'Conceptual Demonstration Scope',
-        body: 'Every product, price in INR, serial certificate, and order confirmation displayed on USELESS™ is a fictional creative work produced by Shadow Company (TEAM-26-OO13).'
+        body: 'Every product, price in INR, serial certificate, and order confirmation displayed on USELESS™ is a fictional creative work produced by Shadow Company (TEAM-26-0014).'
       },
       {
         heading: 'Zero Commercial Obligation',
@@ -84,7 +84,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
             className="mt-3 font-display text-4xl sm:text-6xl leading-none"
           />
           <p className="mt-3 font-ui text-xs text-[#8A8984] uppercase">
-            Effective 2026 • Shadow Company (TEAM-26-OO13)
+            Effective 2026 • Shadow Company (TEAM-26-0014)
           </p>
         </div>
 

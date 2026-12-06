@@ -51,7 +51,7 @@ export const ContactPage: React.FC = () => {
               </div>
               <h2 className="mt-2 font-display text-2xl">Shadow Company</h2>
               <p className="mt-2 text-sm text-[#55544F]">
-                Team ID: TEAM-26-OO13
+                Team ID: TEAM-26-0014
                 <br />
                 Room 00, Monument of Non-Utility
                 <br />

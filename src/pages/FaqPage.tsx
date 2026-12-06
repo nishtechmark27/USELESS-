@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: 'Who designed and built USELESS™?',
-    a: 'Team Name: Shadow Company (Team ID: TEAM-26-OO13).'
+    a: 'Team Name: Shadow Company (Team ID: TEAM-26-0014).'
   }
 ]
 

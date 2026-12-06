@@ -2,7 +2,7 @@
 
 **Brand:** USELESS™ — *The World's Most Useless Company.*
 **Tagline:** BUY NOTHING. GET EVERYTHING.
-**Team:** Shadow Company (`TEAM-26-OO13`)
+**Team:** Shadow Company (`TEAM-26-0014`)
 **Last Updated:** 2026-12-04
 
 ---
@@ -23,7 +23,7 @@
   - Implemented persistent Cart, Wishlist, Compare, Recently Viewed, Demo Orders, Optional Demo Auth, VIP Nothing Club, and Newsletter in `localStorage`.
 - **PHASE 9–11 — Responsive QA, Fixes & Production Build**
   - Fixed `KineticText` intersection visibility for clipped above-the-fold headings, fixed `IconMorphButton` form-submission race condition in `CheckoutPage`, `ContactPage`, and `HomePage`, added **Lenis** + **GSAP ScrollTrigger** pinned scroll-scrubbed storytelling (`SmoothScrollProvider`, `ProductScrollExperience`, `PRODUCT_SCROLL_PROFILES`), and built **12 real-time WebGL Three.js / React Three Fiber / Drei 3D product models** (`ProductMeshes.tsx`, `Product3DCanvas.tsx`, `ProceduralTextures.ts`, `useWebGLSupport.ts`) with lazy-loaded code splitting, drag-to-rotate, zoom HUD, mouse parallax, component explosion on scroll, and WebGL-disabled fallbacks.
-  - Verified all 26 routes across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`) in headless Chrome (`78` route×viewport checks): `0` failed routes, `0` horizontal overflows, `0` broken images, `0` console/page errors, verified `localStorage` persistence across reload, verified `ProductSlideButton`, verified demo checkout & confirmation, and verified exact footer team attribution (`Shadow Company` / `TEAM-26-OO13`).
+  - Verified all 26 routes across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`) in headless Chrome (`78` route×viewport checks): `0` failed routes, `0` horizontal overflows, `0` broken images, `0` console/page errors, verified `localStorage` persistence across reload, verified `ProductSlideButton`, verified demo checkout & confirmation, and verified exact footer team attribution (`Shadow Company` / `TEAM-26-0014`).
   - Production build (`npm run build`) and Vercel SPA rewrite (`vercel.json`) verified cleanly.
 
 ## Figma Status

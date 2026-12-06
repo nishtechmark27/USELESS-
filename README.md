@@ -10,7 +10,7 @@ A standalone frontend luxury-editorial concept storefront built with **React**, 
 
 ## Team Attribution
 - **Team Name:** Shadow Company
-- **Team ID:** `TEAM-26-OO13`
+- **Team ID:** `TEAM-26-0014`
 
 ---
 
